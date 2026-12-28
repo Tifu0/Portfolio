@@ -20,6 +20,22 @@ const sora = localFont({
   preload: false,
 });
 
-export const fontVariables = [display, sans, sora]
+// The agents only try these two while they choose a typeface for the title.
+const anybody = localFont({
+  src: "./fonts/anybody.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "50% 150%" }],
+  variable: "--font-anybody",
+  preload: false,
+});
+
+const reemKufi = localFont({
+  src: "./fonts/reem.woff2",
+  weight: "400 700",
+  variable: "--font-reem-kufi",
+  preload: false,
+});
+
+export const fontVariables = [display, sans, sora, anybody, reemKufi]
   .map((font) => font.variable)
   .join(" ");

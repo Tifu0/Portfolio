@@ -1,17 +1,21 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /*
  * Light and Dusk. These custom properties are the only place where a style is
  * defined: the utilities below, the backdrop and the canvas drawings read them.
  * The colours the drawings read (--ink, --ground, --draw-*) must be hex.
  */
-:root {
+:root,
+[data-theme="dusk"] {
   --ground: #05302f;
   --ink: #ffffff;
   --accent: #ffb48a;
   --on-accent: #05302f;
   --draw-1: #ff6a4d;
   --draw-2: #ffb48a;
+  --silk-1: #a83324;
+  --silk-2: #c24a27;
   --card-radius: 14px;
   --title-font: var(--font-funnel-display);
   --title-weight: 700;
@@ -31,6 +35,8 @@
   --on-accent: #ffffff;
   --draw-1: #1f7fe0;
   --draw-2: #e2559b;
+  --silk-1: #8fd3ff;
+  --silk-2: #ffc2dd;
   --card-radius: 28px;
   --title-font: var(--font-sora);
   --title-weight: 600;
@@ -40,6 +46,37 @@
   --backdrop:
     radial-gradient(70% 90% at 72% 0%, #ffc2dd 20%, #b5e0ff 55%, transparent 80%),
     radial-gradient(45% 70% at 100% 90%, #ffc2dd, #b5e0ff 50%, transparent 85%);
+}
+
+/* Two typefaces that the agents try on the title and discard. */
+[data-theme="wide"] {
+  --title-font: var(--font-anybody);
+  --title-weight: 900;
+  --title-stretch: 130%;
+  --title-spacing: -0.02em;
+  --title-width: 13.15;
+  --title-width-stacked: 6.88;
+}
+
+[data-theme="kufi"] {
+  --title-font: var(--font-reem-kufi);
+  --title-weight: 700;
+  --title-spacing: -0.02em;
+  --title-width: 7.77;
+  --title-width-stacked: 3.99;
+}
+
+/*
+ * data-build is on <html> while the cover is waiting to be built ("pending") or
+ * being built ("running"). Until the agents choose a style, the page has none.
+ */
+[data-build] {
+  --ground: #ffffff;
+  --ink: #000000;
+  --accent: #dddddd;
+  --on-accent: #000000;
+  --draw-1: #999999;
+  --draw-2: #bbbbbb;
 }
 
 @theme inline {
@@ -67,12 +104,6 @@
   @media (width >= 48rem) {
     body {
       font-size: 18px;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
     }
   }
 
@@ -113,6 +144,7 @@
     font-family: var(--title-font), sans-serif;
     font-size: min(98.5cqw / var(--title-width-stacked), 15svh);
     font-weight: var(--title-weight);
+    font-stretch: var(--title-stretch, 100%);
     line-height: 0.9;
     letter-spacing: var(--title-spacing);
     white-space: nowrap;
@@ -167,12 +199,287 @@
     background: var(--backdrop);
   }
 
+  .backdrop canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-build] .backdrop::before {
+    display: none;
+  }
+
   /* The colour belongs to the cover: it calms down as the first section arrives. */
   @supports (animation-timeline: scroll()) {
-    .backdrop::before {
+    .backdrop::before,
+    .backdrop canvas {
       animation: calm linear both;
       animation-timeline: scroll(root);
       animation-range: 0 100svh;
+    }
+  }
+}
+
+@layer components {
+  /* What the visitor sees of the cover while it is being built. */
+  [data-build] [data-piece] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-build] .orders {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .orders[aria-busy="true"] {
+    opacity: 0.5;
+  }
+
+  .ask,
+  .raw {
+    display: none;
+  }
+
+  [data-build] .ask {
+    display: flex;
+  }
+
+  .ask .typing::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    background: currentColor;
+    vertical-align: -0.2em;
+  }
+
+  /* The plain HTML the agents start from. */
+  [data-build] .raw {
+    display: grid;
+    position: absolute;
+    top: 10px;
+    left: 8px;
+    right: 8px;
+    justify-items: start;
+    gap: 6px;
+    font: 16px/1.4 "Times New Roman", Times, serif;
+    pointer-events: none;
+  }
+
+  .raw > * {
+    transform-origin: 0 0;
+  }
+
+  .raw [data-raw="title"] {
+    margin-bottom: 8px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .raw [data-raw="intro"] {
+    margin-bottom: 8px;
+  }
+
+  .raw [data-link] {
+    color: #0000ee;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .raw.painted [data-link] {
+    color: var(--ink);
+    transition: color 0.4s;
+  }
+
+  .swarm-layers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .swarm-layers > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+
+  /* The dock is at 20: cursors and notes pass over it, everything else under it. */
+  .swarm-layers :is(.about-card, .code-card) {
+    z-index: 10;
+  }
+
+  .swarm-layers :is(.note, .cursor) {
+    z-index: 30;
+  }
+
+  .swarm-layers .guides {
+    inset: 0 var(--spacing-page);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-tiles);
+  }
+
+  .guides i {
+    background: #ff6a4d1f;
+    transform-origin: 0 0;
+  }
+
+  .selection {
+    border: 2px solid #2f6bff;
+  }
+
+  .selection i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #2f6bff;
+    background: #ffffff;
+  }
+
+  .selection i:nth-child(odd) {
+    left: -6px;
+  }
+
+  .selection i:nth-child(even) {
+    right: -6px;
+  }
+
+  .selection i:nth-child(-n + 2) {
+    top: -6px;
+  }
+
+  .selection i:nth-child(n + 3) {
+    bottom: -6px;
+  }
+
+  .swarm-layers .code-card {
+    top: 14px;
+    right: var(--spacing-page);
+    left: auto;
+    width: min(430px, calc(100% - 2 * var(--spacing-page)));
+    min-height: 172px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #10201f;
+    color: #e8f3f1;
+    font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+  }
+
+  .swarm-layers .about-card {
+    top: 18px;
+    left: var(--spacing-page);
+    width: min(380px, calc(100% - 2 * var(--spacing-page)));
+    padding: 16px 18px;
+    border-radius: var(--radius-card);
+    background: var(--ground);
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .about-card b {
+    font: 700 24px/1.1 var(--font-funnel-display), sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .about-card p {
+    margin-top: 6px;
+  }
+
+  .about-card.held {
+    box-shadow:
+      0 0 0 2px #2f6bff,
+      0 18px 50px #0006;
+  }
+
+  .note {
+    padding: 10px 14px;
+    border-radius: 14px 14px 14px 2px;
+    background: #ffffff;
+    color: #1b1b2b;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 24px #0003;
+  }
+
+  .wire {
+    outline: 2px dashed currentColor;
+    outline-offset: -2px;
+    background: none !important;
+  }
+
+  .wire > * {
+    opacity: 0;
+  }
+
+  .swarm-layers .cursor {
+    opacity: 1;
+    will-change: transform;
+  }
+
+  .cursor svg {
+    display: block;
+    filter: drop-shadow(0 2px 3px #0005);
+  }
+
+  .cursor span {
+    position: absolute;
+    top: 20px;
+    left: 18px;
+    display: grid;
+    width: max-content;
+    padding: 4px 9px 5px;
+    border-radius: 4px 14px 14px 14px;
+    background: var(--cursor);
+    color: var(--cursor-text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .cursor small {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .cursor small:empty {
+    display: none;
+  }
+
+  .cursor.turned span {
+    right: 6px;
+    left: auto;
+    border-radius: 14px 4px 14px 14px;
+  }
+
+  @media (width >= 48rem) {
+    .cursor span {
+      padding: 5px 12px 6px;
+      font-size: 14px;
+    }
+
+    .cursor small {
+      font-size: 13px;
+    }
+  }
+
+  @media (width < 48rem) {
+    .swarm-layers .about-card {
+      top: auto;
+      bottom: 100px;
+    }
+
+    .swarm-layers .code-card {
+      top: 47svh;
+      min-height: 150px;
+      font-size: 12px;
     }
   }
 }
