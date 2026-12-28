@@ -18,10 +18,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## This project
 
-- All texts live in `content/en.ts` and `content/es.ts`. Change both together.
+A static one-page portfolio, live at https://tifu0-portfolio.vercel.app. Every merge into `main` publishes it.
+
+- Read `docs/GUIDE.md` before adding or removing a section, a project, a style, a drawing or an external link, replacing the CV, or changing the cover: it lists every place that has to change together.
+- Page texts live in `content/en.ts` and `content/es.ts`. Change both together. The guide lists the few texts that live elsewhere.
 - German's phone number appears in the downloadable CV and nowhere else on the site.
 - Do not say that a project was written by hand: they are built with AI agents. ALMENARA is a team project, so do not credit German with a specific part.
-- Do not invent figures. The PortfolioMaster drawings are illustrative and show no values.
+- Do not invent figures. The ones on the page come from the repositories of the projects: check them there before changing them. The PortfolioMaster drawings are illustrative and show no values.
 - Colours and fonts of a style belong in `app/globals.css` only. The canvas drawings read them from there.
 - The server HTML must stay complete and readable without JavaScript.
 - With `prefers-reduced-motion`, show the finished page and the button that builds it. That button remembers the choice.
