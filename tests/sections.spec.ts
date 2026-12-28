@@ -103,6 +103,25 @@ test.describe("showpieces", () => {
     await expect(picture.locator("img")).toHaveCSS("opacity", "1");
   });
 
+  test("changing the part does not interrupt the assembly of PortfolioMaster", async ({ page }) => {
+    await openBuilt(page);
+    await page.locator("#portfoliomaster").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await expect(page.locator('#portfoliomaster [style*="--spread"]')).toHaveCount(1);
+    const removals = await page.locator('#portfoliomaster [data-block="picture"]').evaluate(async (block: HTMLElement) => {
+      let count = 0;
+      const { style } = block;
+      const remove = style.removeProperty.bind(style);
+      style.removeProperty = (name) => {
+        if (name === "--spread" && style.getPropertyValue(name)) count++;
+        return remove(name);
+      };
+      block.querySelectorAll<HTMLElement>(".ecosystem-part")[4].click();
+      await new Promise((resolve) => setTimeout(resolve, 3_000));
+      return count;
+    });
+    expect(removals).toBe(1);
+  });
+
   test("PortfolioMaster answers to the mouse until a part is picked", async ({ page }) => {
     await openBuilt(page);
     const { parts, partsLabel } = en.portfolioMaster;
