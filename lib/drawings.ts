@@ -12,7 +12,10 @@ export type Palette = {
   secondary: RGB;
 };
 
-export type DrawingName = "network" | "ecosystem" | "fires";
+export type DrawingName = "network" | "ecosystem" | "fires" | "branches";
+
+/** Where the pointer is on the drawing. `strength` goes from 0 to 1 as it arrives and leaves. */
+export type Pointer = { x: number; y: number; strength: number };
 
 export type Frame = {
   context: Context;
@@ -20,6 +23,9 @@ export type Frame = {
   height: number;
   time: number;
   palette: Palette;
+  /** 0 to 1, how far the drawing has put itself together. */
+  assembly: number;
+  pointer: Pointer;
 };
 
 export type EcosystemOptions = {
@@ -63,34 +69,80 @@ export function readPalette(element: Element): Palette {
   };
 }
 
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+/** Goes a little too far and comes back. */
+const easeBack = (t: number) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
+
 function dot(context: Context, x: number, y: number, radius: number) {
   context.beginPath();
   context.arc(x, y, radius, 0, TAU);
   context.fill();
 }
 
-/** The 784-256-128-10 network of AI from Scratch, thinned out so it reads at any size. */
-export function drawNetwork({ context, width, height, time, palette }: Frame) {
-  const layers = [9, 7, 5, 3].map((count, layer) =>
-    Array.from({ length: count }, (_, i): [number, number] => [
-      width * (0.12 + (0.76 * layer) / 3),
-      height * (0.5 + (i - (count - 1) / 2) * (0.8 / 9)),
-    ]),
+const NETWORK_LAYERS = [9, 7, 5, 3];
+
+/**
+ * The 784-256-128-10 network of AI from Scratch, thinned out so it reads at any
+ * size. It assembles layer by layer: the neurons fly in and then they connect.
+ */
+export function drawNetwork({ context, width, height, time, palette, assembly, pointer }: Frame) {
+  const reach = height * 0.22;
+  const arrival = (layer: number, i: number) => clamp((assembly - layer * 0.17 - i * 0.012) / 0.32);
+  const connected = (layer: number) => easeOut(clamp((assembly - 0.3 - layer * 0.17) / 0.32));
+
+  const layers = NETWORK_LAYERS.map((count, layer) =>
+    Array.from({ length: count }, (_, i): [number, number] => {
+      let x = width * (0.12 + (0.76 * layer) / 3);
+      let y = height * (0.5 + (i - (count - 1) / 2) * (0.8 / 9));
+      // They come in from a wide spiral.
+      const away = 1 - easeOut(arrival(layer, i));
+      const angle = i * 2.4 + layer + away * 2.5;
+      x += Math.cos(angle) * away * width * 0.4;
+      y += Math.sin(angle) * away * height * 0.5;
+      // And they lean towards the pointer.
+      const [toX, toY] = [pointer.x - x, pointer.y - y];
+      const pull = 0.3 * pointer.strength * Math.exp(-(toX * toX + toY * toY) / (reach * reach));
+      return [x + toX * pull, y + toY * pull];
+    }),
   );
-  context.lineWidth = 1;
+
+  // The neuron under the pointer lights up everything it is connected to.
+  let picked: { layer: number; i: number } | undefined;
+  if (pointer.strength > 0.3) {
+    let nearest = reach * 0.6;
+    layers.forEach((neurons, layer) =>
+      neurons.forEach(([x, y], i) => {
+        const distance = Math.hypot(pointer.x - x, pointer.y - y);
+        if (distance < nearest) [nearest, picked] = [distance, { layer, i }];
+      }),
+    );
+  }
 
   for (let layer = 0; layer < layers.length - 1; layer++) {
     const next = layers[layer + 1];
+    const reached = connected(layer);
+    if (!reached) continue;
+    const connect = (from: [number, number], to: [number, number]) => {
+      context.moveTo(...from);
+      context.lineTo(from[0] + (to[0] - from[0]) * reached, from[1] + (to[1] - from[1]) * reached);
+    };
+    context.lineWidth = 1;
     context.strokeStyle = rgba(palette.ink, 0.2);
     context.beginPath();
-    for (const from of layers[layer]) {
-      for (const to of next) {
-        context.moveTo(...from);
-        context.lineTo(...to);
-      }
-    }
+    for (const from of layers[layer]) for (const to of next) connect(from, to);
     context.stroke();
 
+    if (picked && (picked.layer === layer || picked.layer === layer + 1)) {
+      context.lineWidth = 2;
+      context.strokeStyle = rgba(palette.primary, pointer.strength);
+      context.beginPath();
+      if (picked.layer === layer) for (const to of next) connect(layers[layer][picked.i], to);
+      else for (const from of layers[layer]) connect(from, next[picked.i]);
+      context.stroke();
+    }
+
+    if (reached < 1) continue;
     context.fillStyle = rgba(palette.secondary);
     layers[layer].forEach(([x, y], i) => {
       for (let k = 0; k < 2; k++) {
@@ -108,12 +160,16 @@ export function drawNetwork({ context, width, height, time, palette }: Frame) {
 
   layers.forEach((neurons, layer) =>
     neurons.forEach(([x, y], i) => {
+      const arrived = arrival(layer, i);
+      if (!arrived) return;
       const isPrediction = layer === 3 && i === 1;
+      const isPicked = picked?.layer === layer && picked.i === i;
       const activation = 0.5 + 0.5 * Math.sin(time * 1.6 - layer * 1.2 + i * 2.1);
-      context.fillStyle = isPrediction
-        ? rgba(palette.primary)
-        : rgba(palette.ink, 0.35 + 0.65 * activation);
-      dot(context, x, y, height * 0.028);
+      context.fillStyle =
+        isPrediction || isPicked
+          ? rgba(palette.primary)
+          : rgba(palette.ink, 0.35 + 0.65 * activation);
+      dot(context, x, y, height * 0.028 * easeBack(arrived) * (isPicked ? 1.4 : 1));
     }),
   );
 }
@@ -122,15 +178,19 @@ export function drawNetwork({ context, width, height, time, palette }: Frame) {
 export const PART_SECONDS = 2.8;
 
 /** Hot spots on a hexagonal grid, like the one ALMENARA uses. */
-export function drawFires({ context, width, height, time, palette }: Frame) {
+export function drawFires({ context, width, height, time, palette, pointer }: Frame) {
   const step = Math.max(9, width / 24);
+  const reach = width * 0.16;
   for (let row = 0, y = 0; y < height + step; row++, y += step * 0.87) {
     for (let x = row % 2 ? step / 2 : 0; x < width + step; x += step) {
       const noise =
         Math.sin((x / width) * 7 + time * 0.35) +
         Math.sin((y / height) * 5 - time * 0.28 + (x / width) * 3) +
         Math.sin(((x + y) / width) * 4 + time * 0.2);
-      const heat = Math.min(1, Math.max(0, noise / 2.6));
+      // The pointer sets fire to what it touches.
+      const distance = Math.hypot(pointer.x - x, pointer.y - y) / reach;
+      const lit = pointer.strength * Math.exp(-distance * distance);
+      const heat = clamp(noise / 2.6 + lit);
       if (heat > 0.35) {
         const colour = heat > 0.65 ? palette.secondary : palette.primary;
         context.fillStyle = rgba(colour, 0.4 + heat * 0.6);
@@ -145,11 +205,16 @@ export function drawFires({ context, width, height, time, palette }: Frame) {
 /**
  * Where the six parts sit around the core. With labels, globals.css places the
  * buttons with the same formula (see .ecosystem-part): change both together.
+ * `spread` goes from 0 to 1 as the parts spiral out of the core.
  */
 export const PART_ANGLES = [-122, -58, 0, 58, 122, 180];
 const CAPTION_HEIGHT = 52;
+const SPIRAL_DEGREES = 200;
 
-function ecosystemLayout(width: number, height: number, labelled: boolean) {
+/** How far the parts are from the core at each moment of the assembly. */
+export const ecosystemSpread = (assembly: number) => easeOut(assembly);
+
+function ecosystemLayout(width: number, height: number, labelled: boolean, spread: number) {
   const usable = labelled ? height - CAPTION_HEIGHT : height;
   const side = Math.min(width, usable);
   const rx = labelled
@@ -165,8 +230,8 @@ function ecosystemLayout(width: number, height: number, labelled: boolean) {
     ry,
     radius: labelled ? Math.min(side * 0.25, rx - 62) : side * 0.23,
     parts: PART_ANGLES.map((degrees): [number, number] => {
-      const angle = (degrees * Math.PI) / 180;
-      return [x + Math.cos(angle) * rx, y + Math.sin(angle) * ry];
+      const angle = ((degrees - (1 - spread) * SPIRAL_DEGREES) * Math.PI) / 180;
+      return [x + Math.cos(angle) * rx * spread, y + Math.sin(angle) * ry * spread];
     }),
   };
 }
@@ -276,17 +341,18 @@ const PARTS: ((frame: PartFrame) => void)[] = [
 
 /** PortfolioMaster: six parts around one core, exchanging data. */
 export function drawEcosystem(
-  { context, width, height, time, palette }: Frame,
+  { context, width, height, time, palette, assembly }: Frame,
   { part, labelled, reveal = 1 }: EcosystemOptions,
 ) {
-  const { x, y, rx, ry, radius, parts } = ecosystemLayout(width, height, labelled);
+  const spread = ecosystemSpread(assembly);
+  const { x, y, rx, ry, radius, parts } = ecosystemLayout(width, height, labelled, spread);
   // The box can be momentarily too small while the page is laid out.
   if (rx <= 0 || ry <= 0 || radius <= 2) return;
 
   context.lineWidth = 1.5;
   context.strokeStyle = rgba(palette.ink, 0.16);
   context.beginPath();
-  context.ellipse(x, y, rx, ry, 0, 0, TAU);
+  context.ellipse(x, y, rx * spread, ry * spread, 0, 0, TAU);
   context.stroke();
 
   parts.forEach(([partX, partY], i) => {
@@ -318,7 +384,7 @@ export function drawEcosystem(
   // A pulse runs round the ring: every part sees the same market data.
   const angle = time * 0.5;
   context.fillStyle = rgba(palette.primary);
-  dot(context, x + Math.cos(angle) * rx, y + Math.sin(angle) * ry, labelled ? 5 : 2.6);
+  dot(context, x + Math.cos(angle) * rx * spread, y + Math.sin(angle) * ry * spread, labelled ? 5 : 2.6);
 
   context.fillStyle = rgba(palette.ground);
   dot(context, x, y, radius);
@@ -335,4 +401,93 @@ export function drawEcosystem(
   context.scale(0.8 + 0.2 * reveal, 0.8 + 0.2 * reveal);
   PARTS[part]({ context, size: radius * 0.66, time, reveal, palette });
   context.restore();
+}
+
+/** The three commits of every branch, in the order of the workflow. */
+const COMMITS = ["spec", "test", "code"];
+const BRANCH = { every: 4.6, length: 6, lanes: [0.24, 0.55] };
+
+/**
+ * How a change reaches the project: each branch writes the spec, then a test
+ * that fails, then the code that makes it pass, and only then it is merged.
+ * The graph grows at its right end and never stops.
+ */
+export function drawBranches(
+  { context, width, height, time, palette, assembly }: Frame,
+  font: string,
+) {
+  const unit = Math.max(46, width / 9);
+  const head = time * 0.75 + 12;
+  const headX = width * (0.1 + 0.8 * easeOut(assembly));
+  const toX = (moment: number) => headX - (head - moment) * unit;
+  const main = height * 0.86;
+  const size = Math.max(5, Math.min(9, height * 0.03));
+  const lineWidth = Math.max(2, size * 0.4);
+
+  context.lineWidth = lineWidth;
+  context.lineCap = "round";
+  context.font = `600 ${width < 380 ? 13 : 15}px ${font}`;
+  context.textAlign = "center";
+  context.strokeStyle = rgba(palette.ink, 0.45);
+  context.beginPath();
+  context.moveTo(0, main);
+  context.lineTo(headX, main);
+  context.stroke();
+
+  const oldest = Math.floor((head - headX / unit - BRANCH.length) / BRANCH.every);
+  for (let i = oldest; i * BRANCH.every < head; i++) {
+    const start = i * BRANCH.every;
+    const lane = height * BRANCH.lanes[((i % 2) + 2) % 2];
+    const age = head - start;
+    const merged = age - BRANCH.length;
+    const colour = i % 2 ? palette.primary : palette.secondary;
+
+    // The branch leaves main, runs along its lane and comes back.
+    context.strokeStyle = rgba(colour);
+    context.save();
+    context.beginPath();
+    context.rect(0, 0, headX, height);
+    context.clip();
+    context.beginPath();
+    context.moveTo(toX(start), main);
+    context.bezierCurveTo(toX(start + 0.6), main, toX(start + 0.4), lane, toX(start + 1), lane);
+    context.lineTo(toX(start + 5), lane);
+    context.bezierCurveTo(toX(start + 5.6), lane, toX(start + 5.4), main, toX(start + 6), main);
+    context.stroke();
+    context.restore();
+
+    COMMITS.forEach((name, k) => {
+      const moment = 1.4 + k * 1.6;
+      const shown = clamp((age - moment) * 3);
+      if (!shown) return;
+      const x = toX(start + moment);
+      const radius = size * easeBack(shown);
+      // The test stays hollow until the code arrives.
+      const failing = name === "test" && age < 1.4 + 2 * 1.6;
+      context.fillStyle = failing ? rgba(palette.ground) : rgba(colour);
+      dot(context, x, lane, radius);
+      if (failing) {
+        context.strokeStyle = rgba(colour);
+        context.stroke();
+        context.strokeStyle = rgba(colour, 0.5 - 0.5 * ((time * 1.2) % 1));
+        context.beginPath();
+        context.arc(x, lane, radius * (1 + 1.4 * ((time * 1.2) % 1)), 0, TAU);
+        context.stroke();
+      }
+      context.fillStyle = rgba(palette.ink, shown);
+      context.fillText(name, x, lane - size * 2.2);
+    });
+
+    context.fillStyle = rgba(palette.ink);
+    dot(context, toX(start), main, size * 0.7);
+    if (merged > 0) {
+      const x = toX(start + BRANCH.length);
+      dot(context, x, main, size * easeBack(clamp(merged * 3)));
+      const ripple = clamp(merged / 1.4);
+      context.strokeStyle = rgba(palette.ink, 0.6 * (1 - ripple));
+      context.beginPath();
+      context.arc(x, main, size * (1 + 3 * easeOut(ripple)), 0, TAU);
+      context.stroke();
+    }
+  }
 }

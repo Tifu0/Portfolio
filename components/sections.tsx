@@ -1,10 +1,11 @@
-import Image from "next/image";
 import almenara from "@/assets/almenara.jpg";
 import { CV, EMAIL, LINKS } from "@/content/links";
 import type { Content } from "@/content/types";
 import { Drawing } from "./drawing";
 import { Ecosystem } from "./ecosystem";
+import { EmberImage } from "./ember-image";
 import { ExternalLink } from "./external-link";
+import { Flock } from "./flock";
 import { Facts, Links } from "./section-text";
 
 type Props<Name extends keyof Content> = { content: Content[Name]; newTab: string };
@@ -27,7 +28,7 @@ export function AiFromScratch({ content, newTab }: Props<"aiFromScratch">) {
         <Links links={content.links} newTab={newTab} />
       </div>
       <div data-block="picture" className="h-[44svh] overflow-hidden rounded-card bg-ink/10 md:h-[min(64svh,620px)]">
-        <Drawing name="network" className="size-full" />
+        <Drawing name="network" assembles className="size-full" />
       </div>
     </section>
   );
@@ -62,12 +63,7 @@ export function Almenara({ content, newTab }: Props<"almenara">) {
         </div>
       </div>
       <div data-block="picture">
-        <Image
-          src={almenara}
-          alt={content.imageAlt}
-          sizes="100vw"
-          className="h-auto w-full rounded-card"
-        />
+        <EmberImage src={almenara} alt={content.imageAlt} />
       </div>
     </section>
   );
@@ -76,7 +72,12 @@ export function Almenara({ content, newTab }: Props<"almenara">) {
 export function HowIWork({ content, newTab }: Props<"howIWork">) {
   return (
     <section id="how-i-work" className={titled}>
-      <h2 data-block="heading">{content.title}</h2>
+      <div className="grid gap-y-8">
+        <h2 data-block="heading">{content.title}</h2>
+        <div data-block="picture" className="h-48 overflow-hidden rounded-card bg-ink/10 md:h-64">
+          <Drawing name="branches" assembles className="size-full" />
+        </div>
+      </div>
       <div className={text}>
         <p data-block="summary" className={statement}>{content.summary}</p>
         <p data-block="summary" className="max-w-[50ch]">{content.proof}</p>
@@ -99,11 +100,12 @@ export function About({ content }: Pick<Props<"about">, "content">) {
   );
 }
 
-export function Contact({ content, newTab }: Props<"contact">) {
+export function Contact({ content, newTab, onIt }: Props<"contact"> & { onIt: string }) {
   const link = "inline-flex min-h-11 items-center underline";
   return (
-    <footer id="contact" className="px-page pt-[16svh] pb-[12svh]">
-      <h2 className="text-[clamp(44px,8.6vw,140px)]">{content.title}</h2>
+    <footer id="contact" className="relative isolate px-page pt-[16svh] pb-[12svh]">
+      <Flock onIt={onIt} />
+      <h2 className="w-fit text-[clamp(44px,8.6vw,140px)]">{content.title}</h2>
       <p className="mt-8 max-w-[50ch]">{content.summary}</p>
       <p className="mt-5.5 flex flex-wrap gap-x-8 gap-y-1.5 text-xl font-semibold">
         <a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a>

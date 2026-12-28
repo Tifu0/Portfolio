@@ -34,6 +34,8 @@ const FRAGMENT = `
 precision highp float;
 uniform vec2 size, origin;
 uniform float time, progress;
+/* Where the pointer is, and how much it stirs the silk. */
+uniform vec3 pointer;
 uniform vec3 ground0, first0, second0, ground1, first1, second1;
 
 float silk(vec2 p) {
@@ -53,6 +55,9 @@ void main() {
   vec2 uv = gl_FragCoord.xy / size;
   vec2 aspect = vec2(size.x / size.y, 1.);
   vec2 p = (uv - .5) * aspect * 1.5;
+  vec2 away = (uv - pointer.xy) * aspect;
+  float stir = pointer.z * exp(-dot(away, away) * 9.);
+  p += stir * (away * 1.6 + vec2(-away.y, away.x) * 2.4);
   float s = silk(p);
   float mask = smoothstep(.05, 1.1, uv.x * .75 + uv.y * .6);
   float d = distance(uv * aspect, origin * aspect) + .05 * silk(p * 2.);
@@ -86,6 +91,7 @@ export function mountBackground(host: HTMLElement, animated: boolean): (() => vo
     origin: uniform("origin"),
     time: uniform("time"),
     progress: uniform("progress"),
+    pointer: uniform("pointer"),
     from: [uniform("ground0"), uniform("first0"), uniform("second0")],
     to: [uniform("ground1"), uniform("first1"), uniform("second1")],
   };
@@ -94,11 +100,28 @@ export function mountBackground(host: HTMLElement, animated: boolean): (() => vo
       gl.uniform3fv(locations[i], parseColour(colour).map((channel) => channel / 255)),
     );
 
+  // The silk follows the pointer with some delay and settles when it stops.
+  const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5, stir: 0 };
+  const handlePointer = ({ clientX, clientY, pointerType }: PointerEvent) => {
+    if (pointerType !== "mouse") return;
+    pointer.targetX = clientX / innerWidth;
+    pointer.targetY = 1 - clientY / innerHeight;
+  };
+  const follow = (_time: number, delta: number) => {
+    const ease = 1 - Math.exp(-delta / 180);
+    const [stepX, stepY] = [(pointer.targetX - pointer.x) * ease, (pointer.targetY - pointer.y) * ease];
+    pointer.x += stepX;
+    pointer.y += stepY;
+    const speed = Math.min(1, (Math.hypot(stepX, stepY) / delta) * 1200);
+    pointer.stir += (speed - pointer.stir) * (1 - Math.exp(-delta / 350));
+  };
+
   const draw = () => {
     gl.uniform2f(uniforms.size, canvas.width, canvas.height);
     gl.uniform2f(uniforms.origin, wipe.x, 1 - wipe.y);
     gl.uniform1f(uniforms.time, START_TIME + (animated ? gsap.ticker.time : 0));
     gl.uniform1f(uniforms.progress, wipe.progress);
+    gl.uniform3f(uniforms.pointer, pointer.x, pointer.y, pointer.stir);
     paint(uniforms.from, from);
     paint(uniforms.to, to);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -111,6 +134,8 @@ export function mountBackground(host: HTMLElement, animated: boolean): (() => vo
   };
   const unmount = () => {
     removeEventListener("resize", resize);
+    removeEventListener("pointermove", handlePointer);
+    gsap.ticker.remove(follow);
     gsap.ticker.remove(draw);
     if (redraw === draw) redraw = () => {};
     canvas.remove();
@@ -121,8 +146,11 @@ export function mountBackground(host: HTMLElement, animated: boolean): (() => vo
   addEventListener("resize", resize);
   host.append(canvas);
   resize();
-  if (animated) gsap.ticker.add(draw);
-  else redraw = draw;
+  if (animated) {
+    addEventListener("pointermove", handlePointer, { passive: true });
+    gsap.ticker.add(follow);
+    gsap.ticker.add(draw);
+  } else redraw = draw;
   return unmount;
 }
 
