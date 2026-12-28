@@ -8,6 +8,7 @@ import {
   AiFromScratch,
   Almenara,
   Contact,
+  HowIWork,
   PortfolioMaster,
 } from "./sections";
 import { SmoothScroll } from "./smooth-scroll";
@@ -36,6 +37,7 @@ export function HomePage({ content }: { content: Content }) {
         <AiFromScratch content={content.aiFromScratch} newTab={content.newTab} />
         <PortfolioMaster content={content.portfolioMaster} newTab={content.newTab} />
         <Almenara content={content.almenara} newTab={content.newTab} />
+        <HowIWork content={content.howIWork} />
         <About content={content.about} />
       </main>
       <Crews texts={content.swarm.says} />

@@ -7,6 +7,7 @@ const CREWS: Record<string, [Role, Role]> = {
   work: ["projects", "colour"],
   portfoliomaster: ["copy", "projects"],
   hackathon: ["review", "colour"],
+  "how-i-work": ["copy", "review"],
   about: ["about", "layout"],
 };
 

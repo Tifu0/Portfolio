@@ -12,6 +12,7 @@ for (const { path, content } of PAGES) {
         content.aiFromScratch.title,
         content.portfolioMaster.title,
         content.almenara.title,
+        content.howIWork.title,
         content.about.title,
         content.contact.title,
       ]);
@@ -72,7 +73,7 @@ test.describe("without JavaScript", () => {
 
   test("the page is complete and hides the controls that need it", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(5);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(6);
     await expect(page.getByText(PAGES[0].content.about.summary)).toBeVisible();
     await expect(page.getByRole("button", { name: "Light" })).toBeHidden();
   });
