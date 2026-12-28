@@ -21,7 +21,7 @@ export const es: Content = {
     lead: "Dirijo y construyo agentes de IA.",
     subtitle:
       "Estudiante de tercero de Ingeniería Informática en Granada. Busco prácticas en machine learning, IA o finanzas.",
-    cta: "Ver los proyectos",
+    cta: "Ver mi GitHub",
     cv: "Descargar CV",
   },
   styles: { label: "Estilo de la página", light: "Light", dusk: "Dusk" },
@@ -63,6 +63,7 @@ export const es: Content = {
       drawNetwork: "Dibujando la red",
       linkEcosystem: "Conectando el ecosistema",
       drawFires: "Dibujando ALMENARA",
+      linkGithub: "Enlazando GitHub",
       addButton: "Añadiendo un botón",
       finishMenu: "Terminando el menú",
       review: "Revisando",

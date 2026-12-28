@@ -7,7 +7,7 @@ export type Box = { x: number; y: number; width: number; height: number };
 /** The real parts of the cover that the agents build. */
 export type Piece = "nav" | "title" | "lead" | "subtitle" | "cta" | "tile-0" | "tile-1" | "tile-2";
 /** Their plain HTML versions, and two parts that belong to other places. */
-export type RawPiece = "title" | "intro" | "tile-0" | "tile-1" | "tile-2" | "about" | "nav";
+export type RawPiece = "title" | "intro" | "cta" | "tile-0" | "tile-1" | "tile-2" | "about" | "nav";
 
 export const PIECES: Piece[] = ["nav", "title", "lead", "subtitle", "cta", "tile-0", "tile-1", "tile-2"];
 export const TILES = ["tile-0", "tile-1", "tile-2"] as const;

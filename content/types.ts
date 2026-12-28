@@ -45,6 +45,7 @@ export type SwarmTexts = {
     drawNetwork: string;
     linkEcosystem: string;
     drawFires: string;
+    linkGithub: string;
     addButton: string;
     finishMenu: string;
     review: string;

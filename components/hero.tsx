@@ -1,6 +1,7 @@
-import { CV } from "@/content/links";
+import { CV, LINKS } from "@/content/links";
 import type { Content } from "@/content/types";
 import { Drawing } from "./drawing";
+import { ExternalLink } from "./external-link";
 import { LanguageLink } from "./language-link";
 import { SwarmStage } from "./swarm-stage";
 
@@ -40,7 +41,7 @@ export function Hero({ content }: { content: Content }) {
           </p>
           <p data-piece="subtitle" className="mt-3 mb-4.5">{hero.subtitle}</p>
           <div data-piece="cta" className="flex w-fit flex-wrap items-center gap-x-5 gap-y-1">
-            <a className="button" href="#work">{hero.cta}</a>
+            <ExternalLink className="button" href={LINKS.github} newTab={content.newTab}>{hero.cta}</ExternalLink>
             <a className="inline-flex min-h-12 items-center font-semibold underline" href={CV} hrefLang="en" download>
               {hero.cv}
             </a>

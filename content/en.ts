@@ -21,7 +21,7 @@ export const en: Content = {
     lead: "I direct and build AI agents.",
     subtitle:
       "Third-year computer engineering student in Granada. Looking for an internship in machine learning, AI or finance.",
-    cta: "See the projects",
+    cta: "See my GitHub",
     cv: "Download CV",
   },
   styles: { label: "Page style", light: "Light", dusk: "Dusk" },
@@ -63,6 +63,7 @@ export const en: Content = {
       drawNetwork: "Drawing the network",
       linkEcosystem: "Linking the ecosystem",
       drawFires: "Drawing ALMENARA",
+      linkGithub: "Linking GitHub",
       addButton: "Adding a button",
       finishMenu: "Finishing the menu",
       review: "Reviewing",
