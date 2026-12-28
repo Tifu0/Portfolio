@@ -36,4 +36,10 @@ npm test
 | `lib/drawings.ts` | The project pictures, drawn on canvas |
 | `tests/` | Construction, content, interaction, layout, accessibility and contrast |
 
+## Publish it
+
+Set `SITE_URL` to the public address, such as `https://example.com`. On Vercel it is optional: without it, the site uses the production domain of the project.
+
+The images for sharing are pictures of the cover. After changing it, take them again with `scripts/share-images.mjs`.
+
 Built with Next.js, TypeScript, Tailwind CSS, GSAP and Lenis, working with AI agents.
