@@ -103,6 +103,27 @@ test.describe("showpieces", () => {
     await expect(picture.locator("img")).toHaveCSS("opacity", "1");
   });
 
+  test("PortfolioMaster answers to the mouse until a part is picked", async ({ page }) => {
+    await openBuilt(page);
+    const { parts, partsLabel } = en.portfolioMaster;
+    const group = page.getByRole("group", { name: partsLabel });
+    const part = (i: number) => group.getByRole("button", { name: parts[i].name });
+    await group.evaluate((el) => el.closest("section")!.scrollIntoView({ behavior: "instant" }));
+    await expect(page.locator('#portfoliomaster [style*="--spread"]')).toHaveCount(1);
+    await expect(page.locator('#portfoliomaster [style*="--spread"]')).toHaveCount(0);
+
+    // Next to the button is enough.
+    const box = (await part(3).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y - 25, { steps: 4 });
+    await expect(part(3)).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(async () => (await part(3).boundingBox())!.y).toBeLessThan(box.y - 2);
+
+    await part(4).click();
+    await part(3).hover();
+    await page.waitForTimeout(500);
+    await expect(part(4)).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("the agents wait at the end of the page and one helps with the links", async ({ page }) => {
     await openBuilt(page);
     await expect(page.locator("#contact .cursor")).toHaveCount(0);

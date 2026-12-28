@@ -4,9 +4,9 @@ import type { Content } from "./types";
 export const es: Content = {
   locale: "es",
   meta: {
-    title: "German Arrebola, estudiante de Ingeniería Informática",
+    title: "Tifu0 Portfolio",
     description:
-      "Dirijo y construyo agentes de IA. Estudiante de Ingeniería Informática en Granada. Busco prácticas.",
+      "Soy German Arrebola y dirijo y construyo agentes de IA. Estudiante de Ingeniería Informática en Granada. Busco prácticas.",
   },
   otherLanguage: { locale: "en", href: "/", label: "English", short: "EN" },
   newTab: "(se abre en otra pestaña)",

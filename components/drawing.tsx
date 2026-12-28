@@ -7,6 +7,7 @@ import {
   drawEcosystem,
   drawFires,
   drawNetwork,
+  ecosystemLayout,
   ecosystemSpread,
   PART_ANGLES,
   PART_SECONDS,
@@ -30,6 +31,8 @@ type Props = {
   /** Only for the ecosystem. Without it, the parts take turns. */
   part?: number;
   labelled?: boolean;
+  /** Only for the ecosystem: the mouse has come close to another part. */
+  onPoint?: (part: number) => void;
   /** Puts itself together when its section is built. */
   assembles?: boolean;
   className?: string;
@@ -44,12 +47,13 @@ function currentPalette() {
   return palette.colours;
 }
 
-export function Drawing({ name, part, labelled = false, assembles = false, className }: Props) {
+export function Drawing({ name, part, labelled = false, onPoint, assembles = false, className }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const theme = useTheme();
   const motion = useMotion();
   // Survives when another part is picked, so the drawing does not assemble again.
   const assembledFrom = useRef<number>(undefined);
+  const pointerRef = useRef<Pointer & { hovered: boolean }>({ x: 0, y: 0, strength: 0, hovered: false });
 
   useEffect(() => {
     const canvas = ref.current;
@@ -58,8 +62,12 @@ export function Drawing({ name, part, labelled = false, assembles = false, class
     const block = canvas.closest<HTMLElement>("[data-block]");
     const font = getComputedStyle(canvas).fontFamily;
     const pickedAt = gsap.ticker.time;
-    const pointer: Pointer = { x: 0, y: 0, strength: 0 };
-    let hovered = false;
+    const pointer = pointerRef.current;
+    // The buttons and the title of a card are on top of the canvas or next to it.
+    const area = canvas.parentElement!;
+    const buttons = labelled ? [...area.querySelectorAll<HTMLElement>(".ecosystem-part")] : [];
+    let pointed: number | undefined;
+    let pointedAt = 0;
     let width = 0;
     let height = 0;
 
@@ -74,7 +82,7 @@ export function Drawing({ name, part, labelled = false, assembles = false, class
       if (!width || !height) return;
       const time = motion ? gsap.ticker.time : STILL_TIME;
       const assembly = readAssembly(time);
-      pointer.strength += ((hovered ? 1 : 0) - pointer.strength) * 0.12;
+      pointer.strength += ((pointer.hovered ? 1 : 0) - pointer.strength) * 0.12;
       const frame: Frame = {
         context,
         width,
@@ -93,10 +101,23 @@ export function Drawing({ name, part, labelled = false, assembles = false, class
       if (assembly < 1) block?.style.setProperty("--spread", `${ecosystemSpread(assembly)}`);
       else block?.style.removeProperty("--spread");
 
-      const elapsed = part === undefined ? time % PART_SECONDS : time - pickedAt;
+      const layout = ecosystemLayout(frame, labelled);
+      buttons.forEach((button, i) => {
+        const { pullX, pullY } = layout.parts[i];
+        button.style.setProperty("--pull-x", `${pullX.toFixed(1)}px`);
+        button.style.setProperty("--pull-y", `${pullY.toFixed(1)}px`);
+      });
+      if (layout.pointed !== pointed) {
+        pointed = layout.pointed;
+        pointedAt = time;
+        if (pointed !== undefined) onPoint?.(pointed);
+      }
+
+      const shownFrom = part !== undefined ? pickedAt : pointed !== undefined ? pointedAt : undefined;
+      const elapsed = shownFrom === undefined ? time % PART_SECONDS : time - shownFrom;
       const reveal = motion ? 1 - (1 - Math.min(1, elapsed / REVEAL_SECONDS)) ** 3 : 1;
       const turn = Math.floor(time / PART_SECONDS) % PART_ANGLES.length;
-      drawEcosystem(frame, { part: part ?? turn, labelled, reveal });
+      drawEcosystem(frame, { part: part ?? pointed ?? turn, labelled, reveal });
     };
 
     // Observing also reports the initial size, which gives the first drawing.
@@ -119,25 +140,27 @@ export function Drawing({ name, part, labelled = false, assembles = false, class
     if (motion) visibility.observe(canvas);
 
     const handleMove = (event: PointerEvent) => {
-      hovered = true;
-      pointer.x = event.offsetX;
-      pointer.y = event.offsetY;
+      if (event.pointerType !== "mouse") return;
+      const box = canvas.getBoundingClientRect();
+      pointer.hovered = true;
+      pointer.x = event.clientX - box.left;
+      pointer.y = event.clientY - box.top;
     };
     const handleLeave = () => {
-      hovered = false;
+      pointer.hovered = false;
     };
-    canvas.addEventListener("pointermove", handleMove);
-    canvas.addEventListener("pointerleave", handleLeave);
+    area.addEventListener("pointermove", handleMove);
+    area.addEventListener("pointerleave", handleLeave);
 
     return () => {
       sizes.disconnect();
       visibility.disconnect();
       gsap.ticker.remove(draw);
-      canvas.removeEventListener("pointermove", handleMove);
-      canvas.removeEventListener("pointerleave", handleLeave);
+      area.removeEventListener("pointermove", handleMove);
+      area.removeEventListener("pointerleave", handleLeave);
       block?.style.removeProperty("--spread");
     };
-  }, [name, part, labelled, assembles, theme, motion]);
+  }, [name, part, labelled, onPoint, assembles, theme, motion]);
 
   return <canvas ref={ref} aria-hidden="true" className={className} />;
 }
