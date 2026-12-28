@@ -33,13 +33,13 @@ export function HomePage({ content }: { content: Content }) {
       <Backdrop />
       <Hero content={content} />
       <main>
-        <AiFromScratch content={content.aiFromScratch} />
-        <PortfolioMaster content={content.portfolioMaster} />
-        <Almenara content={content.almenara} />
+        <AiFromScratch content={content.aiFromScratch} newTab={content.newTab} />
+        <PortfolioMaster content={content.portfolioMaster} newTab={content.newTab} />
+        <Almenara content={content.almenara} newTab={content.newTab} />
         <About content={content.about} />
       </main>
       <Crews texts={content.swarm.says} />
-      <Contact content={content.contact} />
+      <Contact content={content.contact} newTab={content.newTab} />
     </>
   );
 }

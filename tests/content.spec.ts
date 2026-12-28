@@ -30,6 +30,19 @@ for (const { path, content } of PAGES) {
       expect(html).not.toMatch(/(\+|00)34|\b[67]\d{2}[ .-]?\d{3}[ .-]?\d{3}\b/);
     });
 
+    test("only the links to other sites open in another tab", async ({ page }) => {
+      await page.goto(path);
+      const links = await page.locator("a").evaluateAll((all) =>
+        (all as HTMLAnchorElement[]).map(({ href, target }) => ({
+          href,
+          external: href.startsWith("http") && new URL(href).origin !== location.origin,
+          newTab: target === "_blank",
+        })),
+      );
+      expect(links.filter(({ external }) => external)).toHaveLength(6);
+      expect(links.filter(({ external, newTab }) => external !== newTab)).toEqual([]);
+    });
+
     test("every internal link has a target", async ({ page }) => {
       await page.goto(path);
       const missing = await page
