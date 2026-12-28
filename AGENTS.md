@@ -19,7 +19,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## This project
 
 - All texts live in `content/en.ts` and `content/es.ts`. Change both together.
-- Never publish German's phone number, and never add a CV that shows it.
+- German's phone number appears in the downloadable CV and nowhere else on the site.
 - Do not say that a project was written by hand: they are built with AI agents. ALMENARA is a team project, so do not credit German with a specific part.
 - Do not invent figures. The PortfolioMaster drawings are illustrative and show no values.
 - Colours and fonts of a style belong in `app/globals.css` only. The canvas drawings read them from there.

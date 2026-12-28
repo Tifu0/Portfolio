@@ -22,6 +22,7 @@ export const en: Content = {
     subtitle:
       "Computer engineering student in Granada, looking for an internship.",
     cta: "See the projects",
+    cv: "Download CV",
   },
   styles: { label: "Page style", light: "Light", dusk: "Dusk" },
   swarm: {
@@ -140,6 +141,8 @@ export const en: Content = {
     title: "About me",
     summary:
       "I’m a Computer Engineering student at the University of Granada, specialising in intelligent systems. I graduate in 2028.",
+    interests:
+      "I like machine learning, AI and finance, such as the stock market. I’m looking for an internship in any of them.",
     facts: [
       {
         label: "Highest honours",
@@ -155,5 +158,5 @@ export const en: Content = {
       },
     ],
   },
-  contact: { title: "Give me something to build." },
+  contact: { title: "Give me something to build.", cv: "CV (PDF)" },
 };

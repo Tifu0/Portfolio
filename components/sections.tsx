@@ -1,6 +1,6 @@
 import Image from "next/image";
 import almenara from "@/assets/almenara.jpg";
-import { EMAIL, LINKS } from "@/content/links";
+import { CV, EMAIL, LINKS } from "@/content/links";
 import type { Content } from "@/content/types";
 import { Drawing } from "./drawing";
 import { Ecosystem } from "./ecosystem";
@@ -82,6 +82,7 @@ export function About({ content }: Pick<Props<"about">, "content">) {
         <p data-block="summary" className="text-[clamp(22px,2.3vw,34px)] leading-tight font-medium text-pretty">
           {content.summary}
         </p>
+        <p data-block="summary" className="max-w-[50ch]">{content.interests}</p>
         <Facts facts={content.facts} />
       </div>
     </section>
@@ -97,6 +98,7 @@ export function Contact({ content, newTab }: Props<"contact">) {
         <a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a>
         <ExternalLink className={link} href={LINKS.github} newTab={newTab}>GitHub</ExternalLink>
         <ExternalLink className={link} href={LINKS.linkedin} newTab={newTab}>LinkedIn</ExternalLink>
+        <a className={link} href={CV} hrefLang="en" download>{content.cv}</a>
       </p>
     </footer>
   );

@@ -46,7 +46,7 @@ function findCutText() {
 /** Texts of the cover that sit on top of each other. */
 function findOverlaps() {
   const items = [
-    ...document.querySelectorAll("header nav, header h1, header p, header .button, header .rounded-card, header [role=group]"),
+    ...document.querySelectorAll('header nav, header h1, header p, header [data-piece="cta"], header .rounded-card, header [role=group]'),
   ].map((el) => ({ name: el.textContent!.trim(), box: el.getBoundingClientRect() }));
   return items.flatMap((a, i) =>
     items

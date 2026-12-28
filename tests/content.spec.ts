@@ -24,7 +24,17 @@ for (const { path, content } of PAGES) {
       await expect(page.locator("html")).toHaveAttribute("lang", content.otherLanguage.locale);
     });
 
-    test("does not publish a phone number", async ({ request }) => {
+    test("offers the CV on the cover and in the contact section", async ({ page, request }) => {
+      await page.goto(path);
+      for (const name of [content.hero.cv, content.contact.cv]) {
+        const link = page.getByRole("link", { name, exact: true });
+        await expect(link).toHaveAttribute("download", "");
+        const response = await request.get((await link.getAttribute("href"))!);
+        expect(response.headers()["content-type"]).toBe("application/pdf");
+      }
+    });
+
+    test("does not show the phone number outside the CV", async ({ request }) => {
       const html = await (await request.get(path)).text();
       expect(html).not.toContain("tel:");
       expect(html).not.toMatch(/(\+|00)34|\b[67]\d{2}[ .-]?\d{3}[ .-]?\d{3}\b/);

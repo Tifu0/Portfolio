@@ -82,7 +82,7 @@ export type Content = {
     about: string;
     contact: string;
   };
-  hero: { lead: string; subtitle: string; cta: string };
+  hero: { lead: string; subtitle: string; cta: string; cv: string };
   styles: { label: string; light: string; dusk: string };
   swarm: SwarmTexts;
   aiFromScratch: Section;
@@ -91,6 +91,6 @@ export type Content = {
     parts: readonly EcosystemPart[];
   };
   almenara: Section & { imageAlt: string };
-  about: { title: string; summary: string; facts: Fact[] };
-  contact: { title: string };
+  about: { title: string; summary: string; interests: string; facts: Fact[] };
+  contact: { title: string; cv: string };
 };
