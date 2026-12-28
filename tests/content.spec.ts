@@ -1,3 +1,4 @@
+import { LINKS } from "../content/links";
 import { expect, PAGES, test } from "./fixtures";
 
 for (const { path, content } of PAGES) {
@@ -35,6 +36,12 @@ for (const { path, content } of PAGES) {
       }
     });
 
+    test("the button of the cover opens GitHub", async ({ page }) => {
+      await page.goto(path);
+      const link = page.locator("header").getByRole("link", { name: `${content.hero.cta} ${content.newTab}`, exact: true });
+      await expect(link).toHaveAttribute("href", LINKS.github);
+    });
+
     test("does not show the phone number outside the CV", async ({ request }) => {
       const html = await (await request.get(path)).text();
       expect(html).not.toContain("tel:");
@@ -50,7 +57,7 @@ for (const { path, content } of PAGES) {
           newTab: target === "_blank",
         })),
       );
-      expect(links.filter(({ external }) => external)).toHaveLength(8);
+      expect(links.filter(({ external }) => external)).toHaveLength(9);
       expect(links.filter(({ external, newTab }) => external !== newTab)).toEqual([]);
     });
 

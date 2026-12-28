@@ -144,13 +144,13 @@ export function build(stage: Stage, theme: Theme, onComplete: () => void) {
   timeline
     .set(guides, { opacity: 1 }, 3.3)
     .fromTo(guides.children, { scaleY: 0 }, { scaleY: 1, duration: 0.5, stagger: 0.03, ease: "power3.out" }, 3.3);
-  const drag = (time: number, role: Role, name: RawPiece, target: Element, text?: string) => {
+  const drag = (time: number, role: Role, name: RawPiece, target: Element, text?: string, inset: Point = [0, 0]) => {
     const element = stage.rawPiece(name);
     go(time, role, () => stage.point(element, 0.6, 0.6), 0.4, text);
     at(time + 0.45, () => {
       const start = stage.box(element);
       const end = stage.box(target);
-      const [x, y] = [end.x - start.x, end.y - start.y];
+      const [x, y] = [end.x + inset[0] - start.x, end.y + inset[1] - start.y];
       play(gsap.to(element, { x: `+=${x}`, y: `+=${y}`, duration: 0.7, ease: "power3.inOut" }));
       agents[role].moveTo(
         [start.x + start.width * 0.6 + x, start.y + start.height * 0.6 + y],
@@ -167,6 +167,8 @@ export function build(stage: Stage, theme: Theme, onComplete: () => void) {
   drag(3.8, "about", "about", aboutCard, says.moveAbout);
   drag(4.45, "projects", "tile-1", tiles[1]);
   drag(4.6, "layout", "nav", nav.querySelector('[href="#contact"]')!, says.moveLinks);
+  // It lands where the text of the button will be.
+  drag(4.75, "copy", "cta", cta.querySelector(".button")!, says.linkGithub, [22, 13]);
 
   // Type: it pulls the title to full size, then tries typefaces.
   const rawTitle = stage.rawPiece("title");
@@ -274,6 +276,7 @@ export function build(stage: Stage, theme: Theme, onComplete: () => void) {
   });
   go(8.7, "copy", () => stage.point(cta, 0.8, 0.7), 0.35, says.addButton);
   at(9, () => {
+    hide(stage.rawPiece("cta"));
     show(cta);
     play(gsap.fromTo(cta, { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(2.2)" }));
   });

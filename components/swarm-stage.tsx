@@ -50,6 +50,7 @@ export function SwarmStage({ content }: { content: Content }) {
       <div ref={raw} className="raw" aria-hidden="true">
         <div data-raw="title">German Arrebola</div>
         <div data-raw="intro">{hero.subtitle}</div>
+        <div data-raw="cta" data-link>{hero.cta}</div>
         <div data-raw="tile-0" data-link>{content.aiFromScratch.title}</div>
         <div data-raw="tile-1" data-link>{content.portfolioMaster.title}</div>
         <div data-raw="tile-2" data-link>ALMENARA</div>
