@@ -50,7 +50,7 @@ for (const { path, content } of PAGES) {
           newTab: target === "_blank",
         })),
       );
-      expect(links.filter(({ external }) => external)).toHaveLength(6);
+      expect(links.filter(({ external }) => external)).toHaveLength(8);
       expect(links.filter(({ external, newTab }) => external !== newTab)).toEqual([]);
     });
 

@@ -91,7 +91,7 @@ export type Content = {
     parts: readonly EcosystemPart[];
   };
   almenara: Section & { imageAlt: string };
-  howIWork: { title: string; summary: string };
+  howIWork: { title: string; summary: string; proof: string; links: ActionLink[] };
   about: { title: string; summary: string; studies: string; facts: Fact[] };
   contact: { title: string; summary: string; cv: string };
 };

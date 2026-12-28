@@ -81,9 +81,8 @@ export const en: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "Neural networks in C++20 with no machine learning framework. The convolutional one gets 98.85% on MNIST. The recurrent ones learned to reverse sequences but not to add numbers: 512 examples were too few.",
+      "Neural networks in C++20 with no machine learning framework. On MNIST, accuracy went from 97.89% with the multilayer network to 98.85% with the convolutional one. The recurrent ones learned to reverse sequences but not to add numbers: 512 examples were too few.",
     facts: [
-      { label: "97.89%", text: "on MNIST with the multilayer network" },
       { label: "38", text: "test suites, with gradients checked numerically" },
     ],
     links: [{ label: "Read the code", href: LINKS.aiFromScratch }],
@@ -141,6 +140,12 @@ export const en: Content = {
     title: "How I work",
     summary:
       "I decide what gets built and write down what it must do. Agents write the tests first, then the code. Nothing is merged until the checks pass.",
+    proof:
+      "AI from Scratch follows a spec-TDD workflow: 24 specs and 29 merged pull requests. Agents wrote this site too, and I decided what stayed.",
+    links: [
+      { label: "Read the specs", href: LINKS.specs },
+      { label: "See the pull requests", href: LINKS.pullRequests },
+    ],
   },
   about: {
     title: "About me",
