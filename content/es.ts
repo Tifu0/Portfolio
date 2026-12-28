@@ -148,7 +148,7 @@ export const es: Content = {
     summary:
       "Yo decido qué se construye y dejo escrito qué tiene que hacer. Los agentes escriben primero los tests y después el código. Nada se fusiona hasta que pasan las comprobaciones.",
     proof:
-      "AI from Scratch sigue un flujo de spec-TDD: 24 especificaciones y 29 pull requests fusionadas. Esta web también la escribieron agentes, y yo decidí qué se quedaba.",
+      "AI from Scratch sigue un flujo de spec-TDD: 25 especificaciones y 30 pull requests fusionadas. Esta web también la escribieron agentes, y yo decidí qué se quedaba.",
     links: [
       { label: "Leer las especificaciones", href: LINKS.specs },
       { label: "Ver las pull requests", href: LINKS.pullRequests },
