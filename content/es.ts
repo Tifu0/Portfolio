@@ -82,10 +82,10 @@ export const es: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "Redes neuronales en C++20, sin ningún framework de machine learning. En MNIST, el acierto pasó del 97,89 % con la red multicapa al 98,85 % con la convolucional. Las recurrentes aprendieron a invertir secuencias, pero no a sumar: 512 ejemplos eran pocos.",
+      "Redes neuronales en C++20, sin ningún framework de machine learning, desde una red multicapa hasta un Transformer. En MNIST, el acierto pasó del 97,89 % con la red multicapa al 98,85 % con la convolucional. Las recurrentes aprendieron a invertir secuencias, pero no a sumar: 512 ejemplos eran pocos.",
     facts: [
       {
-        label: "38",
+        label: "40",
         text: "suites de tests, con los gradientes comprobados numéricamente",
       },
     ],
@@ -97,7 +97,7 @@ export const es: Content = {
       "Un ecosistema de inversión en una sola app. Sigue más de 300 tickers y muestra tu rentabilidad real después de cada compra, venta, dividendo y comisión.",
     facts: [
       { label: "Frontend", text: "Next.js y TypeScript, en Vercel" },
-      { label: "Backend", text: "FastAPI y PostgreSQL" },
+      { label: "Backend", text: "FastAPI y PostgreSQL, con más de 1.400 tests" },
     ],
     links: [{ label: "Probar la demo", href: LINKS.portfolioMaster }],
     partsLabel: "Partes de PortfolioMaster",
@@ -119,7 +119,7 @@ export const es: Content = {
       },
       {
         name: "Screener",
-        description: "Encuentra empresas por mercado, sector y métricas.",
+        description: "Encuentra empresas de 22 mercados por sector y métricas.",
       },
       {
         name: "Calendar",
@@ -128,7 +128,7 @@ export const es: Content = {
       {
         name: "Transactions",
         description:
-          "Cada compra, venta, dividendo y comisión, con la rentabilidad real.",
+          "Cada compra, venta, dividendo y comisión, también importados de Interactive Brokers y Trade Republic.",
       },
     ],
   },
@@ -136,7 +136,13 @@ export const es: Content = {
     title: "ALMENARA, en NASA Space Apps 2026",
     summary:
       "Dos generaciones de satélites de la NASA cuentan los incendios de forma distinta. Entre cinco hicimos comparables sus registros de 2000 a 2026 en un hackathon, trabajando con agentes de IA de principio a fin.",
-    facts: [],
+    facts: [
+      {
+        label: "Más de 1,5 M",
+        text: "de detecciones de la NASA en cuatro regiones",
+      },
+      { label: "14 días", text: "de previsión del riesgo de incendio" },
+    ],
     links: [
       { label: "Explorar el mapa", href: LINKS.almenaraDemo },
       { label: "Ver el código", href: LINKS.almenaraCode },
@@ -160,7 +166,7 @@ export const es: Content = {
     summary:
       "Me gusta saber cómo funcionan las cosas por dentro, así que estoy construyendo redes neuronales en C++ sin ningún framework de machine learning. También sigo la bolsa, así que estoy creando una app para llevar inversiones.",
     studies:
-      "Estudio Ingeniería Informática en la Universidad de Granada y termino en 2028.",
+      "Estudio Ingeniería Informática en la Universidad de Granada, en la especialidad de Computación y Sistemas Inteligentes, y termino en 2028.",
     facts: [
       {
         label: "Matrícula de honor",

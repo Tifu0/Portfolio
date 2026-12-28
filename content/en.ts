@@ -82,9 +82,9 @@ export const en: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "Neural networks in C++20 with no machine learning framework. On MNIST, accuracy went from 97.89% with the multilayer network to 98.85% with the convolutional one. The recurrent ones learned to reverse sequences but not to add numbers: 512 examples were too few.",
+      "Neural networks in C++20 with no machine learning framework, from a multilayer network to a Transformer. On MNIST, accuracy went from 97.89% with the multilayer network to 98.85% with the convolutional one. The recurrent ones learned to reverse sequences but not to add numbers: 512 examples were too few.",
     facts: [
-      { label: "38", text: "test suites, with gradients checked numerically" },
+      { label: "40", text: "test suites, with gradients checked numerically" },
     ],
     links: [{ label: "Read the code", href: LINKS.aiFromScratch }],
   },
@@ -94,7 +94,7 @@ export const en: Content = {
       "An investment ecosystem in one app. It follows 300+ tickers and shows your real return after every buy, sale, dividend and fee.",
     facts: [
       { label: "Frontend", text: "Next.js and TypeScript, on Vercel" },
-      { label: "Backend", text: "FastAPI and PostgreSQL" },
+      { label: "Backend", text: "FastAPI and PostgreSQL, with 1,400+ tests" },
     ],
     links: [{ label: "Try the demo", href: LINKS.portfolioMaster }],
     partsLabel: "Parts of PortfolioMaster",
@@ -113,7 +113,7 @@ export const en: Content = {
       },
       {
         name: "Screener",
-        description: "Finds companies by market, sector and metrics.",
+        description: "Finds companies in 22 markets by sector and metrics.",
       },
       {
         name: "Calendar",
@@ -121,7 +121,7 @@ export const en: Content = {
       },
       {
         name: "Transactions",
-        description: "Every buy, sale, dividend and fee, with the real return.",
+        description: "Every buy, sale, dividend and fee, also imported from Interactive Brokers and Trade Republic.",
       },
     ],
   },
@@ -129,7 +129,10 @@ export const en: Content = {
     title: "ALMENARA, at NASA Space Apps 2026",
     summary:
       "Two generations of NASA satellites count fires differently. Five of us made their records comparable from 2000 to 2026 in one hackathon, working with AI agents throughout.",
-    facts: [],
+    facts: [
+      { label: "1.5M+", text: "NASA detections from four regions" },
+      { label: "14 days", text: "of fire risk forecast" },
+    ],
     links: [
       { label: "Explore the fire map", href: LINKS.almenaraDemo },
       { label: "Read the code", href: LINKS.almenaraCode },
@@ -153,7 +156,7 @@ export const en: Content = {
     summary:
       "I like knowing how things work underneath, so I’m building neural networks in C++ without a machine learning framework. I also follow the stock market, so I’m building an app to track investments.",
     studies:
-      "I study Computer Engineering at the University of Granada and graduate in 2028.",
+      "I study Computer Engineering at the University of Granada, on the Computation and Intelligent Systems track, and graduate in 2028.",
     facts: [
       {
         label: "Highest honours",
