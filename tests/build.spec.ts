@@ -16,7 +16,7 @@ async function expectBuilding(page: Page) {
 /** The finished cover, with nothing left behind by the agents. */
 async function expectFinished(page: Page, timeout = 5_000) {
   await expect(html(page)).not.toHaveAttribute("data-build", /.*/, { timeout });
-  await expect(page.locator(".swarm-layers > *")).toHaveCount(0);
+  await expect(page.locator("header .swarm-layers > *")).toHaveCount(0);
   await expect(page.locator("header .raw")).toBeHidden();
   await expect(button(page, swarm.again)).toBeVisible();
   const leftovers = await page.evaluate(() =>

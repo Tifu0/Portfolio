@@ -13,5 +13,5 @@ export function Flock({ onIt }: { onIt: string }) {
     if (motion) return mountFlock(ref.current!, onIt);
   }, [motion, onIt]);
 
-  return <div ref={ref} className="swarm-layers -z-10" aria-hidden="true" />;
+  return <div ref={ref} className="swarm-layers -z-10 transition-opacity duration-300" aria-hidden="true" />;
 }
