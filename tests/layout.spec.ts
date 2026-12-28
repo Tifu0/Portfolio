@@ -16,14 +16,14 @@ async function open(page: Page, path: string, theme: Theme) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** Text that leaves the page or is cut by an ancestor that hides its overflow. */
+/** Text (except the hidden notes for screen readers) that leaves the page or is cut by an ancestor that hides its overflow. */
 function findCutText() {
   const cut: string[] = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const text = walker.currentNode.textContent!.trim();
     const parent = walker.currentNode.parentElement!;
-    if (!text || !parent.checkVisibility() || parent.closest("script")) continue;
+    if (!text || !parent.checkVisibility() || parent.closest("script, .sr-only")) continue;
     const range = document.createRange();
     range.selectNodeContents(walker.currentNode);
     const box = range.getBoundingClientRect();
@@ -76,7 +76,7 @@ async function lowContrast(page: Page) {
       while (walker.nextNode()) {
         const text = walker.currentNode.textContent!.trim();
         const parent = walker.currentNode.parentElement!;
-        if (!text || parent.closest("script") || !parent.checkVisibility()) continue;
+        if (!text || parent.closest("script, .sr-only") || !parent.checkVisibility()) continue;
         const range = document.createRange();
         range.selectNodeContents(walker.currentNode);
         const { color, fontSize, fontWeight } = getComputedStyle(parent);

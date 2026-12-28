@@ -9,6 +9,7 @@ export const en: Content = {
       "I direct and build AI agents. Computer engineering student in Granada, looking for an internship.",
   },
   otherLanguage: { locale: "es", href: "/es", label: "Español", short: "ES" },
+  newTab: "(opens in a new tab)",
   nav: {
     label: "Sections",
     projects: "Projects",

@@ -73,6 +73,8 @@ export type Content = {
   meta: { title: string; description: string };
   /** Points at the other version of the page. */
   otherLanguage: { locale: Locale; href: string; label: string; short: string };
+  /** Read aloud after every link that opens in another tab. */
+  newTab: string;
   nav: {
     label: string;
     projects: string;

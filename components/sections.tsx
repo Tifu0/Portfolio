@@ -4,12 +4,15 @@ import { EMAIL, LINKS } from "@/content/links";
 import type { Content } from "@/content/types";
 import { Drawing } from "./drawing";
 import { Ecosystem } from "./ecosystem";
+import { ExternalLink } from "./external-link";
 import { Facts, Links } from "./section-text";
+
+type Props<Name extends keyof Content> = { content: Content[Name]; newTab: string };
 
 const section = "relative grid gap-x-[6vw] gap-y-8 px-page py-[12svh]";
 const text = "grid justify-items-start gap-5.5";
 
-export function AiFromScratch({ content }: { content: Content["aiFromScratch"] }) {
+export function AiFromScratch({ content, newTab }: Props<"aiFromScratch">) {
   return (
     <section
       id="work"
@@ -19,7 +22,7 @@ export function AiFromScratch({ content }: { content: Content["aiFromScratch"] }
         <h2 data-block="heading">{content.title}</h2>
         <p data-block="summary" className="max-w-[50ch]">{content.summary}</p>
         <Facts facts={content.facts} />
-        <Links links={content.links} />
+        <Links links={content.links} newTab={newTab} />
       </div>
       <div data-block="picture" className="h-[44svh] overflow-hidden rounded-card bg-ink/10 md:h-[min(64svh,620px)]">
         <Drawing name="network" className="size-full" />
@@ -28,7 +31,7 @@ export function AiFromScratch({ content }: { content: Content["aiFromScratch"] }
   );
 }
 
-export function PortfolioMaster({ content }: { content: Content["portfolioMaster"] }) {
+export function PortfolioMaster({ content, newTab }: Props<"portfolioMaster">) {
   return (
     <section
       id="portfoliomaster"
@@ -38,14 +41,14 @@ export function PortfolioMaster({ content }: { content: Content["portfolioMaster
         <h2 data-block="heading">{content.title}</h2>
         <p data-block="summary" className="max-w-[50ch]">{content.summary}</p>
         <Facts facts={content.facts} />
-        <Links links={content.links} />
+        <Links links={content.links} newTab={newTab} />
       </div>
       <Ecosystem label={content.partsLabel} parts={content.parts} />
     </section>
   );
 }
 
-export function Almenara({ content }: { content: Content["almenara"] }) {
+export function Almenara({ content, newTab }: Props<"almenara">) {
   return (
     <section id="hackathon" className={section}>
       <div className="grid items-start gap-x-[6vw] gap-y-5.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
@@ -53,7 +56,7 @@ export function Almenara({ content }: { content: Content["almenara"] }) {
         <div className={text}>
           <p data-block="summary" className="max-w-[50ch]">{content.summary}</p>
           <Facts facts={content.facts} />
-          <Links links={content.links} />
+          <Links links={content.links} newTab={newTab} />
         </div>
       </div>
       <div data-block="picture">
@@ -68,7 +71,7 @@ export function Almenara({ content }: { content: Content["almenara"] }) {
   );
 }
 
-export function About({ content }: { content: Content["about"] }) {
+export function About({ content }: Pick<Props<"about">, "content">) {
   return (
     <section
       id="about"
@@ -85,15 +88,15 @@ export function About({ content }: { content: Content["about"] }) {
   );
 }
 
-export function Contact({ content }: { content: Content["contact"] }) {
+export function Contact({ content, newTab }: Props<"contact">) {
   const link = "inline-flex min-h-11 items-center underline";
   return (
     <footer id="contact" className="px-page pt-[16svh] pb-[12svh]">
       <h2 className="text-[clamp(44px,8.6vw,140px)]">{content.title}</h2>
       <p className="mt-8 flex flex-wrap gap-x-8 gap-y-1.5 text-xl font-semibold">
         <a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <a className={link} href={LINKS.github}>GitHub</a>
-        <a className={link} href={LINKS.linkedin}>LinkedIn</a>
+        <ExternalLink className={link} href={LINKS.github} newTab={newTab}>GitHub</ExternalLink>
+        <ExternalLink className={link} href={LINKS.linkedin} newTab={newTab}>LinkedIn</ExternalLink>
       </p>
     </footer>
   );

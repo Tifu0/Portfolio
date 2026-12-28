@@ -9,6 +9,7 @@ export const es: Content = {
       "Dirijo y construyo agentes de IA. Estudiante de Ingeniería Informática en Granada. Busco prácticas.",
   },
   otherLanguage: { locale: "en", href: "/", label: "English", short: "EN" },
+  newTab: "(se abre en otra pestaña)",
   nav: {
     label: "Secciones",
     projects: "Proyectos",

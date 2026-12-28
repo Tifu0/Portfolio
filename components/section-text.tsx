@@ -1,4 +1,5 @@
 import type { ActionLink, Fact } from "@/content/types";
+import { ExternalLink } from "./external-link";
 
 export function Facts({ facts }: { facts: Fact[] }) {
   if (facts.length === 0) return null;
@@ -13,13 +14,14 @@ export function Facts({ facts }: { facts: Fact[] }) {
   );
 }
 
-export function Links({ links }: { links: ActionLink[] }) {
+export function Links({ links, newTab }: { links: ActionLink[]; newTab: string }) {
   return (
     <p data-block="links" className="flex flex-wrap items-center gap-x-6 gap-y-2">
       {links.map(({ label, href }, i) => (
-        <a
+        <ExternalLink
           key={href}
           href={href}
+          newTab={newTab}
           className={
             i === 0
               ? "button"
@@ -27,7 +29,7 @@ export function Links({ links }: { links: ActionLink[] }) {
           }
         >
           {label}
-        </a>
+        </ExternalLink>
       ))}
     </p>
   );
