@@ -35,9 +35,17 @@ const TAU = Math.PI * 2;
 
 const rgba = ([r, g, b]: RGB, alpha = 1) => `rgba(${r},${g},${b},${alpha})`;
 
-/** Accepts #rgb too, because the production build shortens colours like #ffffff. */
-function parseHex(value: string): RGB {
-  const hex = value.trim().slice(1);
+/**
+ * Accepts #rgb, because the production build shortens colours like #ffffff,
+ * and rgb(), which is what GSAP writes while it blends two styles.
+ */
+export function parseColour(value: string): RGB {
+  const colourText = value.trim();
+  if (!colourText.startsWith("#")) {
+    const [r, g, b] = (colourText.match(/[\d.]+/g) ?? [0, 0, 0]).map(Number);
+    return [r, g, b];
+  }
+  const hex = colourText.slice(1);
   const digits = hex.length === 3 ? [...hex].map((digit) => digit + digit).join("") : hex;
   const colour = parseInt(digits, 16);
   return [colour >> 16, (colour >> 8) & 255, colour & 255];
@@ -46,7 +54,7 @@ function parseHex(value: string): RGB {
 /** Reads the active style from the CSS custom properties in globals.css. */
 export function readPalette(element: Element): Palette {
   const styles = getComputedStyle(element);
-  const read = (name: string) => parseHex(styles.getPropertyValue(name));
+  const read = (name: string) => parseColour(styles.getPropertyValue(name));
   return {
     ink: read("--ink"),
     ground: read("--ground"),
@@ -109,6 +117,9 @@ export function drawNetwork({ context, width, height, time, palette }: Frame) {
     }),
   );
 }
+
+/** How long the ecosystem stays on each part when nobody has picked one. */
+export const PART_SECONDS = 2.8;
 
 /** Hot spots on a hexagonal grid, like the one ALMENARA uses. */
 export function drawFires({ context, width, height, time, palette }: Frame) {
