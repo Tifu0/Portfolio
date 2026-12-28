@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/*
+ * Light and Dusk. These custom properties are the only place where a style is
+ * defined: the utilities below, the backdrop and the canvas drawings read them.
+ * The colours the drawings read (--ink, --ground, --draw-*) must be hex.
+ */
+:root {
+  --ground: #05302f;
+  --ink: #ffffff;
+  --accent: #ffb48a;
+  --on-accent: #05302f;
+  --draw-1: #ff6a4d;
+  --draw-2: #ffb48a;
+  --card-radius: 14px;
+  --title-font: var(--font-funnel-display);
+  --title-weight: 700;
+  --title-spacing: -0.045em;
+  /* Width of "German Arrebola", and of "Arrebola" alone, in em. */
+  --title-width: 7.71;
+  --title-width-stacked: 3.85;
+  --backdrop:
+    radial-gradient(75% 95% at 78% 0%, #c24a27 12%, #a83324 42%, transparent 78%),
+    radial-gradient(45% 60% at 100% 85%, #8f2c20, transparent 80%);
+}
+
+[data-theme="light"] {
+  --ground: #ffffff;
+  --ink: #13233f;
+  --accent: #13233f;
+  --on-accent: #ffffff;
+  --draw-1: #1f7fe0;
+  --draw-2: #e2559b;
+  --card-radius: 28px;
+  --title-font: var(--font-sora);
+  --title-weight: 600;
+  --title-spacing: -0.06em;
+  --title-width: 7.9;
+  --title-width-stacked: 4.02;
+  --backdrop:
+    radial-gradient(70% 90% at 72% 0%, #ffc2dd 20%, #b5e0ff 55%, transparent 80%),
+    radial-gradient(45% 70% at 100% 90%, #ffc2dd, #b5e0ff 50%, transparent 85%);
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-panel-ink: #14202b;
+  --radius-card: var(--card-radius);
+  --spacing-page: clamp(16px, 3.2vw, 48px);
+  --spacing-tiles: clamp(8px, 1.4vw, 20px);
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+  }
+
+  body {
+    color: var(--ink);
+    font: 400 17px/1.5 var(--font-funnel-sans), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (width >= 48rem) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  h2 {
+    font: 700 clamp(38px, 4.7vw, 80px) / 0.96 var(--font-funnel-display), sans-serif;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 22px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+  }
+
+  .button:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  /* The name fills the width of the page, whatever font the style uses. */
+  .hero-title {
+    font-family: var(--title-font), sans-serif;
+    font-size: min(98.5cqw / var(--title-width-stacked), 15svh);
+    font-weight: var(--title-weight);
+    line-height: 0.9;
+    letter-spacing: var(--title-spacing);
+    white-space: nowrap;
+  }
+
+  .hero-title span {
+    display: block;
+  }
+
+  @media (width >= 48rem) {
+    .hero-title {
+      font-size: min(98.5cqw / var(--title-width), 34svh);
+    }
+
+    .hero-title span {
+      display: inline;
+    }
+  }
+
+  @media (width >= 48rem) and (height < 720px) {
+    .hero-title {
+      font-size: min(98.5cqw / var(--title-width), 19svh);
+    }
+  }
+
+  /* Same formula as ecosystemLayout() in lib/drawings.ts: change both together. */
+  .ecosystem {
+    container-type: size;
+  }
+
+  .ecosystem-part {
+    --usable: calc(100cqh - 52px);
+    --rx: min(50cqw - 74px, min(100cqw, var(--usable)) * 0.72);
+    --ry: calc(var(--usable) * 0.5 - 40px);
+    position: absolute;
+    left: calc(50cqw + cos(var(--angle)) * var(--rx));
+    top: calc(var(--usable) / 2 + sin(var(--angle)) * var(--ry));
+    translate: -50% -50%;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--ground);
+  }
+
+  .backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--backdrop);
+  }
+
+  /* The colour belongs to the cover: it calms down as the first section arrives. */
+  @supports (animation-timeline: scroll()) {
+    .backdrop::before {
+      animation: calm linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes calm {
+  to {
+    opacity: 0.28;
+  }
+}
+
+@media (scripting: none) {
+  .needs-js {
+    display: none;
+  }
+}
