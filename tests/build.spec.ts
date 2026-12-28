@@ -106,6 +106,16 @@ test.describe("with motion", () => {
     await expect(html(page)).not.toHaveAttribute("data-build", /.*/);
   });
 
+  test("opening the other language in a new tab does not stop the next construction", async ({ page }) => {
+    await page.goto("/#about");
+    await expectFinished(page);
+    const newTab = page.context().waitForEvent("page");
+    await page.getByRole("link", { name: "Español" }).click({ modifiers: ["ControlOrMeta"] });
+    await newTab;
+    await page.goto("/?again");
+    await expectBuilding(page);
+  });
+
   // The blocked scripts log errors, so this one does not use the shared fixture.
   plainTest("the finished page shows if the scripts never arrive", async ({ page }) => {
     await page.route("**/*.js*", (route) => route.abort());

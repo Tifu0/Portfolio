@@ -2,7 +2,11 @@
 
 The portfolio of [German Arrebola](https://github.com/Tifu0), a computer engineering student in Granada who directs and builds AI agents.
 
-The page is static, in English (`/`) and Spanish (`/es`), with two styles: Light and Dusk. It opens as plain HTML and a swarm of agent cursors builds the cover in front of the visitor. The swarm is a scripted animation, with no live agents behind it.
+**[tifu0-portfolio.vercel.app](https://tifu0-portfolio.vercel.app)**, also [in Spanish](https://tifu0-portfolio.vercel.app/es).
+
+[![The cover of the portfolio](<app/(en)/opengraph-image.jpg>)](https://tifu0-portfolio.vercel.app)
+
+A swarm of agent cursors builds the page in front of the visitor. It is a scripted animation, with no live agents behind it. Underneath there is a static page that is complete without JavaScript, respects reduced motion and comes in two styles, Light and Dusk.
 
 ## Run it
 
@@ -27,7 +31,7 @@ npm test
 
 | Path | What it holds |
 | --- | --- |
-| `content/` | Every text of the site, one file per language |
+| `content/` | The texts of the page, one file per language, and the external links |
 | `app/globals.css` | The two styles, as CSS custom properties |
 | `app/(en)`, `app/(es)` | One root layout per language, so each has its own `lang` |
 | `components/` | The cover, the sections and the interactive parts |
@@ -36,12 +40,15 @@ npm test
 | `lib/drawings.ts` | The project pictures, drawn on canvas |
 | `lib/embers.ts` | How the picture of ALMENARA catches fire, one hexagon at a time |
 | `lib/flight.ts` | How a card of the cover grows into its section |
-| `tests/` | Construction, content, interaction, layout, accessibility and contrast |
+| `lib/motion.ts`, `lib/theme.ts` | Whether the page moves and which style it has, and what the browser remembers |
+| `public/` | The CV |
+| `scripts/share-images.mjs` | Takes the images that show when someone shares the site |
+| `tests/` | Construction, content, interaction, layout, metadata, accessibility and contrast |
+
+To change something, start with the [guide](docs/GUIDE.md): it says what has to change together. [AGENTS.md](AGENTS.md) has the rules for the agents that work here.
 
 ## Publish it
 
-Set `SITE_URL` to the public address, such as `https://example.com`. On Vercel it is optional: without it, the site uses the production domain of the project.
+Vercel publishes `main` after every merge. To host it elsewhere, set `SITE_URL` to the public address, such as `https://example.com`. On Vercel it is optional: without it, the site uses the production domain of the project.
 
-The images for sharing are pictures of the cover. After changing it, take them again with `scripts/share-images.mjs`.
-
-Built with Next.js, TypeScript, Tailwind CSS, GSAP and Lenis, working with AI agents.
+Built with Next.js, TypeScript, Tailwind CSS, GSAP and Lenis, working with AI agents. The fonts have their own [licence](app/fonts/OFL.txt).

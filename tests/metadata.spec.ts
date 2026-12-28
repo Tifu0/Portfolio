@@ -21,6 +21,15 @@ test("search engines find both languages", async ({ request }) => {
   expect(await (await request.get("/robots.txt")).text()).toContain("/sitemap.xml");
 });
 
+test("every page carries the security headers", async ({ request }) => {
+  for (const path of ["/", "/es", "/nothing-here"]) {
+    const headers = (await request.get(path)).headers();
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["content-security-policy"]).toBe("frame-ancestors 'none'");
+    expect(headers["x-powered-by"]).toBeUndefined();
+  }
+});
+
 test.describe("an unknown address", () => {
   test("leads back to the portfolio", async ({ request }) => {
     const response = await request.get("/nothing-here");

@@ -20,7 +20,7 @@ import {
 import { useMotion } from "./use-motion";
 import { useTheme } from "./use-theme";
 
-/** A moment that looks good in the three drawings while they stand still. */
+/** A moment that looks good in every drawing while they stand still. */
 const STILL_TIME = 2;
 /** How long the core of the ecosystem takes to open on a new part. */
 const REVEAL_SECONDS = 0.55;
