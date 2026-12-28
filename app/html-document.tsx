@@ -4,8 +4,16 @@ import type { Locale } from "@/content/types";
 import { buildScript } from "@/lib/motion";
 import { DEFAULT_THEME, themeScript } from "@/lib/theme";
 
+type Props = {
+  locale: Locale;
+  /** Whether the page has a cover for the agents to build. */
+  building?: boolean;
+  children: ReactNode;
+};
+
 /** Each language has its own root layout, so that <html lang> is right in the static HTML. */
-export function HtmlDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function HtmlDocument({ locale, building = true, children }: Props) {
+  const scripts = building ? `${themeScript};${buildScript}` : themeScript;
   return (
     <html
       lang={locale}
@@ -15,7 +23,7 @@ export function HtmlDocument({ locale, children }: { locale: Locale; children: R
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${buildScript}` }} />
+        <script dangerouslySetInnerHTML={{ __html: scripts }} />
       </head>
       <body>{children}</body>
     </html>

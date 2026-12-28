@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // The two languages have separate root layouts, so the 404 page needs its own.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {
