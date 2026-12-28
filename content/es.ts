@@ -6,7 +6,7 @@ export const es: Content = {
   meta: {
     title: "Tifu0 Portfolio",
     description:
-      "Soy German Arrebola y dirijo y construyo agentes de IA. Estudiante de Ingeniería Informática en Granada. Busco prácticas.",
+      "Soy German Arrebola y dirijo y construyo agentes de IA. Estudiante de Ingeniería Informática en Granada. Busco prácticas para el verano de 2027.",
   },
   otherLanguage: { locale: "en", href: "/", label: "English", short: "EN" },
   newTab: "(se abre en otra pestaña)",
@@ -20,7 +20,7 @@ export const es: Content = {
   hero: {
     lead: "Dirijo y construyo agentes de IA.",
     subtitle:
-      "Estudiante de tercero de Ingeniería Informática en Granada. Busco prácticas en machine learning, IA o finanzas.",
+      "Estudiante de tercero de Ingeniería Informática en Granada. Busco prácticas para el verano de 2027 en machine learning, IA o finanzas.",
     cta: "Ver mi GitHub",
     cv: "Descargar CV",
   },
@@ -82,11 +82,19 @@ export const es: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "Redes neuronales en C++20, sin ningún framework de machine learning, desde una red multicapa hasta un Transformer. En MNIST, el acierto pasó del 97,89 % con la red multicapa al 98,85 % con la convolucional. Las recurrentes aprendieron a invertir secuencias, pero no a sumar: 512 ejemplos eran pocos.",
+      "Una biblioteca modular para construir y entrenar redes neuronales en C++20, sin ningún framework de machine learning por debajo. Una misma base sirve para cuatro tipos de modelo: multicapa, convolucional, recurrente con atención y Transformer.",
     facts: [
       {
-        label: "40",
-        text: "suites de tests, con los gradientes comprobados numéricamente",
+        label: "OpenMP",
+        text: "reparte las operaciones más pesadas entre varios núcleos",
+      },
+      {
+        label: "40 suites de tests",
+        text: "cubren la base común y todos los modelos",
+      },
+      {
+        label: "98,85 %",
+        text: "de acierto en MNIST, la prueba clásica de dígitos escritos a mano",
       },
     ],
     links: [{ label: "Ver el código", href: LINKS.aiFromScratch }],
@@ -94,10 +102,14 @@ export const es: Content = {
   portfolioMaster: {
     title: "PortfolioMaster",
     summary:
-      "Un ecosistema de inversión en una sola app. Sigue más de 300 tickers y muestra tu rentabilidad real después de cada compra, venta, dividendo y comisión.",
+      "Un ecosistema de inversión en una sola app: sigue tu cartera, estudia el mercado y encuentra nuevas empresas. Calcula tu rentabilidad real contando cada compra, venta, dividendo y comisión.",
     facts: [
-      { label: "Frontend", text: "Next.js y TypeScript, en Vercel" },
-      { label: "Backend", text: "FastAPI y PostgreSQL, con más de 1.400 tests" },
+      { label: "Frontend", text: "Next.js y TypeScript" },
+      {
+        label: "Backend",
+        text: "FastAPI y PostgreSQL, con los datos de cada usuario aislados",
+      },
+      { label: "Más de 1.400 tests", text: "comprueban el backend" },
     ],
     links: [{ label: "Probar la demo", href: LINKS.portfolioMaster }],
     partsLabel: "Partes de PortfolioMaster",
@@ -128,18 +140,18 @@ export const es: Content = {
       {
         name: "Transactions",
         description:
-          "Cada compra, venta, dividendo y comisión, también importados de Interactive Brokers y Trade Republic.",
+          "Todo tu historial, también importado de Interactive Brokers y Trade Republic.",
       },
     ],
   },
   almenara: {
     title: "ALMENARA, en NASA Space Apps 2026",
     summary:
-      "Dos generaciones de satélites de la NASA cuentan los incendios de forma distinta. Entre cinco hicimos comparables sus registros de 2000 a 2026 en un hackathon, trabajando con agentes de IA de principio a fin.",
+      "Los satélites de la NASA registran incendios desde el año 2000, pero cada generación los mide de forma distinta. En un hackathon, cinco personas y varios agentes de IA construimos un mapa que hace comparables esos registros, con un asistente que responde preguntas sobre ellos.",
     facts: [
       {
         label: "Más de 1,5 M",
-        text: "de detecciones de la NASA en cuatro regiones",
+        text: "de detecciones por satélite en cuatro regiones",
       },
       { label: "14 días", text: "de previsión del riesgo de incendio" },
     ],
@@ -155,7 +167,7 @@ export const es: Content = {
     summary:
       "Yo decido qué se construye y dejo escrito qué tiene que hacer. Los agentes escriben primero los tests y después el código. Nada se fusiona hasta que pasan las comprobaciones.",
     proof:
-      "AI from Scratch sigue un flujo de spec-TDD: 25 especificaciones y 30 pull requests fusionadas. Esta web también la escribieron agentes, y yo decidí qué se quedaba.",
+      "AI from Scratch muestra todo el proceso, con 25 especificaciones y 30 pull requests fusionadas. Esta web también la escribieron agentes.",
     links: [
       { label: "Leer las especificaciones", href: LINKS.specs },
       { label: "Ver las pull requests", href: LINKS.pullRequests },
@@ -164,7 +176,7 @@ export const es: Content = {
   about: {
     title: "Sobre mí",
     summary:
-      "Me gusta saber cómo funcionan las cosas por dentro, así que estoy construyendo redes neuronales en C++ sin ningún framework de machine learning. También sigo la bolsa, así que estoy creando una app para llevar inversiones.",
+      "Me gusta saber cómo funcionan las cosas por dentro, así que construí redes neuronales desde cero en lugar de limitarme a usarlas. También sigo la bolsa, y de ahí nació PortfolioMaster.",
     studies:
       "Estudio Ingeniería Informática en la Universidad de Granada, en la especialidad de Computación y Sistemas Inteligentes, y termino en 2028.",
     facts: [
@@ -185,7 +197,7 @@ export const es: Content = {
   contact: {
     title: "Dame algo que construir.",
     summary:
-      "Busco prácticas en machine learning, IA o finanzas. Escríbeme por correo.",
+      "Busco prácticas para el verano de 2027 en machine learning, IA o finanzas.",
     cv: "CV en inglés (PDF)",
   },
 };
