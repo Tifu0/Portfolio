@@ -2,7 +2,7 @@
 
 The portfolio of [German Arrebola](https://github.com/Tifu0), a computer engineering student in Granada who directs and builds AI agents.
 
-The page is static, in English (`/`) and Spanish (`/es`), with two styles: Light and Dusk. Next, a choreographed swarm of agent cursors will build the cover in front of the visitor.
+The page is static, in English (`/`) and Spanish (`/es`), with two styles: Light and Dusk. It opens as plain HTML and a swarm of agent cursors builds the cover in front of the visitor. The swarm is a scripted animation, with no live agents behind it.
 
 ## Run it
 
@@ -31,7 +31,9 @@ npm test
 | `app/globals.css` | The two styles, as CSS custom properties |
 | `app/(en)`, `app/(es)` | One root layout per language, so each has its own `lang` |
 | `components/` | The cover, the sections and the interactive parts |
+| `lib/swarm/` | The agents: cursors, the construction and the change of style |
+| `lib/background.ts` | The silk behind the page, a WebGL shader |
 | `lib/drawings.ts` | The project pictures, drawn on canvas |
-| `tests/` | Content, interaction, layout, accessibility and contrast |
+| `tests/` | Construction, content, interaction, layout, accessibility and contrast |
 
-Built with Next.js, TypeScript and Tailwind CSS, working with AI agents.
+Built with Next.js, TypeScript, Tailwind CSS, GSAP and Lenis, working with AI agents.

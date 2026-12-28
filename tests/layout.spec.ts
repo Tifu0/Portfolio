@@ -12,7 +12,6 @@ const VIEWPORTS = [
 
 async function open(page: Page, path: string, theme: Theme) {
   await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
-  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
 }

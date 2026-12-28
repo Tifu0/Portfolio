@@ -23,7 +23,7 @@ export function Ecosystem({ label, parts }: Props) {
             aria-pressed={i === selected}
             onClick={() => setSelected(i)}
             style={{ "--angle": `${PART_ANGLES[i]}deg` } as CSSProperties}
-            className="ecosystem-part min-h-11 cursor-pointer rounded-full border-[1.5px] border-ink/45 bg-ground px-3 text-[15px] font-semibold whitespace-nowrap transition-colors aria-pressed:border-transparent aria-pressed:bg-accent aria-pressed:text-on-accent md:px-4.5 md:text-lg"
+            className="ecosystem-part min-h-11 cursor-pointer rounded-full border-[1.5px] border-ink/45 bg-ground px-3 text-[15px] font-semibold whitespace-nowrap motion-safe:transition-colors aria-pressed:border-transparent aria-pressed:bg-accent aria-pressed:text-on-accent md:px-4.5 md:text-lg"
           >
             {part.name}
           </button>

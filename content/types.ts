@@ -6,6 +6,56 @@ export type ActionLink = { label: string; href: string };
 
 export type EcosystemPart = { name: string; description: string };
 
+/** Everything the cursors say and write while they build the cover. */
+export type SwarmTexts = {
+  prompt: string;
+  send: string;
+  working: string;
+  skip: string;
+  finished: string;
+  approve: string;
+  again: string;
+  watch: string;
+  crooked: string;
+  fixed: string;
+  says: {
+    readPage: string;
+    pickColours: string;
+    openRepos: string;
+    rewriteIntro: string;
+    waitToReview: string;
+    readCv: string;
+    placeTitle: string;
+    moveIntro: string;
+    placeProjects: string;
+    helpOut: string;
+    moveLinks: string;
+    moveAbout: string;
+    sketchAbout: string;
+    writeAbout: string;
+    aboutGoesDown: string;
+    carryAbout: string;
+    sizeTitle: string;
+    tryFonts: string;
+    chooseFont: string;
+    writeShader: string;
+    runShader: string;
+    letItMove: string;
+    kerning: string;
+    drawNetwork: string;
+    linkEcosystem: string;
+    drawFires: string;
+    addButton: string;
+    finishMenu: string;
+    review: string;
+    onIt: string;
+    repaint: string;
+    newFont: string;
+    redraw: string;
+    matchButton: string;
+  };
+};
+
 type Section = {
   title: string;
   summary: string;
@@ -27,6 +77,7 @@ export type Content = {
   };
   hero: { lead: string; subtitle: string; cta: string };
   styles: { label: string; light: string; dusk: string };
+  swarm: SwarmTexts;
   aiFromScratch: Section;
   portfolioMaster: Section & {
     partsLabel: string;
