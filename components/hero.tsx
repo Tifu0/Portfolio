@@ -1,3 +1,4 @@
+import { CV } from "@/content/links";
 import type { Content } from "@/content/types";
 import { Drawing } from "./drawing";
 import { LanguageLink } from "./language-link";
@@ -38,7 +39,12 @@ export function Hero({ content }: { content: Content }) {
             {hero.lead}
           </p>
           <p data-piece="subtitle" className="mt-3 mb-4.5">{hero.subtitle}</p>
-          <a data-piece="cta" className="button" href="#work">{hero.cta}</a>
+          <div data-piece="cta" className="flex w-fit flex-wrap items-center gap-x-5 gap-y-1">
+            <a className="button" href="#work">{hero.cta}</a>
+            <a className="inline-flex min-h-12 items-center font-semibold underline" href={CV} hrefLang="en" download>
+              {hero.cv}
+            </a>
+          </div>
         </div>
         {tiles.map(({ href, drawing, title }, i) => (
           <a

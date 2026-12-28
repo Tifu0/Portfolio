@@ -22,6 +22,7 @@ export const es: Content = {
     subtitle:
       "Estudiante de Ingeniería Informática en Granada. Busco prácticas.",
     cta: "Ver los proyectos",
+    cv: "Descargar CV",
   },
   styles: { label: "Estilo de la página", light: "Light", dusk: "Dusk" },
   swarm: {
@@ -147,6 +148,8 @@ export const es: Content = {
     title: "Sobre mí",
     summary:
       "Estudio Ingeniería Informática en la Universidad de Granada, en la rama de sistemas inteligentes. Termino en 2028.",
+    interests:
+      "Me gustan el machine learning, la IA y las finanzas, como la bolsa. Busco prácticas en cualquiera de esos campos.",
     facts: [
       {
         label: "Matrícula de honor",
@@ -162,5 +165,5 @@ export const es: Content = {
       },
     ],
   },
-  contact: { title: "Dame algo que construir." },
+  contact: { title: "Dame algo que construir.", cv: "CV en inglés (PDF)" },
 };

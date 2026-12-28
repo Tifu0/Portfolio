@@ -1,5 +1,8 @@
 export const EMAIL = "germanarrebolam@gmail.com";
 
+/** In public/. It is in English and shows the phone number, as German wants. */
+export const CV = "/German_Arrebola_CV.pdf";
+
 export const LINKS = {
   github: "https://github.com/Tifu0",
   linkedin: "https://linkedin.com/in/german-arrebola-moreno",
