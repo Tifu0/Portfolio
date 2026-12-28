@@ -86,8 +86,8 @@ In another terminal, `node scripts/share-images.mjs`. It overwrites `opengraph-i
 | --- | --- | --- |
 | Third year | `hero.subtitle` | Every September |
 | Graduates in 2028 | `about.studies` | If the plan changes |
-| Looking for an internship | `meta.description`, `hero.subtitle`, `contact.summary` | When he finds one |
-| Test suites, specs, merged pull requests and MNIST accuracy | `aiFromScratch`, `howIWork.proof` | When AI from Scratch grows |
+| Looking for a summer 2027 internship | `meta.description`, `hero.subtitle`, `contact.summary` | When he finds one |
+| Kinds of model, test suites, specs, merged pull requests and MNIST accuracy | `aiFromScratch`, `howIWork.proof` | When AI from Scratch grows |
 | 300+ tickers, 22 markets, 1,400+ tests and supported brokers | `portfolioMaster` | When PortfolioMaster changes |
 | 1.5M+ detections, four regions and 14-day forecast | `almenara` | If ALMENARA changes |
 | Names of the coding agents | `CAST`, `scripts/share-images.mjs` | When a product changes its name |

@@ -6,7 +6,7 @@ export const en: Content = {
   meta: {
     title: "Tifu0 Portfolio",
     description:
-      "I’m German Arrebola and I direct and build AI agents. Computer engineering student in Granada, looking for an internship.",
+      "I’m German Arrebola and I direct and build AI agents. Computer engineering student in Granada, looking for a summer 2027 internship.",
   },
   otherLanguage: { locale: "es", href: "/es", label: "Español", short: "ES" },
   newTab: "(opens in a new tab)",
@@ -20,7 +20,7 @@ export const en: Content = {
   hero: {
     lead: "I direct and build AI agents.",
     subtitle:
-      "Third-year computer engineering student in Granada. Looking for an internship in machine learning, AI or finance.",
+      "Third-year computer engineering student in Granada. Looking for a summer 2027 internship in machine learning, AI or finance.",
     cta: "See my GitHub",
     cv: "Download CV",
   },
@@ -82,19 +82,31 @@ export const en: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "Neural networks in C++20 with no machine learning framework, from a multilayer network to a Transformer. On MNIST, accuracy went from 97.89% with the multilayer network to 98.85% with the convolutional one. The recurrent ones learned to reverse sequences but not to add numbers: 512 examples were too few.",
+      "A modular library for building and training neural networks in C++20, with no machine learning framework underneath. One shared core powers four kinds of model: multilayer, convolutional, recurrent with attention, and Transformer.",
     facts: [
-      { label: "40", text: "test suites, with gradients checked numerically" },
+      {
+        label: "OpenMP",
+        text: "spreads the heaviest operations over several cores",
+      },
+      { label: "40 test suites", text: "cover the core and every model" },
+      {
+        label: "98.85%",
+        text: "accuracy on MNIST, the classic test of handwritten digits",
+      },
     ],
     links: [{ label: "Read the code", href: LINKS.aiFromScratch }],
   },
   portfolioMaster: {
     title: "PortfolioMaster",
     summary:
-      "An investment ecosystem in one app. It follows 300+ tickers and shows your real return after every buy, sale, dividend and fee.",
+      "An investment ecosystem in one app: follow your portfolio, study the market and find new companies. It works out your real return, counting every purchase, sale, dividend and fee.",
     facts: [
-      { label: "Frontend", text: "Next.js and TypeScript, on Vercel" },
-      { label: "Backend", text: "FastAPI and PostgreSQL, with 1,400+ tests" },
+      { label: "Frontend", text: "Next.js and TypeScript" },
+      {
+        label: "Backend",
+        text: "FastAPI and PostgreSQL, with each user’s data kept apart",
+      },
+      { label: "1,400+ tests", text: "check the backend" },
     ],
     links: [{ label: "Try the demo", href: LINKS.portfolioMaster }],
     partsLabel: "Parts of PortfolioMaster",
@@ -121,16 +133,17 @@ export const en: Content = {
       },
       {
         name: "Transactions",
-        description: "Every buy, sale, dividend and fee, also imported from Interactive Brokers and Trade Republic.",
+        description:
+          "Your full history, also imported from Interactive Brokers and Trade Republic.",
       },
     ],
   },
   almenara: {
     title: "ALMENARA, at NASA Space Apps 2026",
     summary:
-      "Two generations of NASA satellites count fires differently. Five of us made their records comparable from 2000 to 2026 in one hackathon, working with AI agents throughout.",
+      "NASA satellites have recorded fires since 2000, but each generation measures them differently. In one hackathon, five of us and our AI agents built a map that makes those records comparable, with an assistant that answers questions about them.",
     facts: [
-      { label: "1.5M+", text: "NASA detections from four regions" },
+      { label: "1.5M+", text: "satellite detections from four regions" },
       { label: "14 days", text: "of fire risk forecast" },
     ],
     links: [
@@ -145,7 +158,7 @@ export const en: Content = {
     summary:
       "I decide what gets built and write down what it must do. Agents write the tests first, then the code. Nothing is merged until the checks pass.",
     proof:
-      "AI from Scratch follows a spec-TDD workflow: 25 specs and 30 merged pull requests. Agents wrote this site too, and I decided what stayed.",
+      "AI from Scratch shows the whole process, with 25 specs and 30 merged pull requests. Agents wrote this site too.",
     links: [
       { label: "Read the specs", href: LINKS.specs },
       { label: "See the pull requests", href: LINKS.pullRequests },
@@ -154,9 +167,9 @@ export const en: Content = {
   about: {
     title: "About me",
     summary:
-      "I like knowing how things work underneath, so I’m building neural networks in C++ without a machine learning framework. I also follow the stock market, so I’m building an app to track investments.",
+      "I like knowing how things work underneath, so I built neural networks from scratch instead of only using them. I also follow the stock market, and PortfolioMaster grew out of that.",
     studies:
-      "I study Computer Engineering at the University of Granada, on the Computation and Intelligent Systems track, and graduate in 2028.",
+      "I study Computer Engineering at the University of Granada, specialising in Computation and Intelligent Systems, and graduate in 2028.",
     facts: [
       {
         label: "Highest honours",
@@ -175,7 +188,7 @@ export const en: Content = {
   contact: {
     title: "Give me something to build.",
     summary:
-      "I’m looking for an internship in machine learning, AI or finance. Write to me by email.",
+      "I’m looking for a summer 2027 internship in machine learning, AI or finance.",
     cv: "CV (PDF)",
   },
 };
