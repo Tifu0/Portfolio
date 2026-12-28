@@ -66,13 +66,13 @@ test.describe("with motion", () => {
   test("scrolling does not stop it or move the cursors out of the cover", async ({ page }) => {
     await page.goto("/");
     await expectBuilding(page);
-    await expect(page.locator(".cursor")).toHaveCount(8);
+    await expect(page.locator("header .cursor")).toHaveCount(8);
     for (const distance of [150, 300, 1200]) {
       await page.mouse.wheel(0, distance);
       await page.waitForTimeout(500);
       const strays = await page.evaluate(() => {
         const cover = document.querySelector("header")!.getBoundingClientRect();
-        return [...document.querySelectorAll(".cursor")].filter(
+        return [...document.querySelectorAll("header .cursor")].filter(
           (cursor) => cursor.getBoundingClientRect().top > cover.bottom + cover.height * 0.15,
         ).length;
       });
