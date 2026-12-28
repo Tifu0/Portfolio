@@ -11,14 +11,15 @@ export type Home = {
 
 type Look = { name: string; colour: string; text: string; outline?: string };
 
+/** One well-known coding agent for each job, with the name it uses today. */
 export const CAST = {
   layout: { name: "Claude", colour: "#e2683c", text: "#1b0d05" },
   type: { name: "Codex", colour: "#111827", text: "#ffffff" },
-  colour: { name: "Claude", colour: "#f2a33a", text: "#231400" },
-  projects: { name: "Codex", colour: "#1c7c54", text: "#ffffff" },
-  copy: { name: "Claude", colour: "#c23a6b", text: "#ffffff" },
-  review: { name: "Codex", colour: "#4b55d6", text: "#ffffff" },
-  about: { name: "Claude", colour: "#0b7f99", text: "#ffffff" },
+  colour: { name: "Antigravity", colour: "#f2a33a", text: "#231400" },
+  projects: { name: "Cursor", colour: "#1c7c54", text: "#ffffff" },
+  copy: { name: "Copilot", colour: "#c23a6b", text: "#ffffff" },
+  review: { name: "Devin", colour: "#4b55d6", text: "#ffffff" },
+  about: { name: "OpenCode", colour: "#0b7f99", text: "#ffffff" },
   german: { name: "German", colour: "#ffffff", text: "#14202b", outline: "#14202b" },
 } satisfies Record<string, Look>;
 
@@ -89,6 +90,11 @@ export class Cursor {
   place([x, y]: Point) {
     gsap.set(this.element, { x, y });
     this.turn();
+  }
+
+  /** Turns the arrow around its tip. At 0 degrees it points up and to the left, like any cursor. */
+  aim(degrees: number) {
+    this.element.firstElementChild!.setAttribute("style", `transform-origin:2px 2px;rotate:${degrees.toFixed(1)}deg`);
   }
 
   /** Moves x and y with different eases, which gives a hand-like arc. */

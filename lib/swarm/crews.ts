@@ -5,9 +5,9 @@ import { Cursor, type Home, type Role } from "./cursor";
 /** Who builds each section: the first cursor takes the texts and the second one the picture. */
 const CREWS: Record<string, [Role, Role]> = {
   work: ["projects", "colour"],
-  portfoliomaster: ["copy", "projects"],
+  portfoliomaster: ["type", "layout"],
   hackathon: ["review", "colour"],
-  "how-i-work": ["copy", "review"],
+  "how-i-work": ["layout", "copy"],
   about: ["about", "layout"],
 };
 

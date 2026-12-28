@@ -134,6 +134,32 @@ test.describe("showpieces", () => {
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await expect(page.locator("#contact .cursor")).toHaveCount(0);
   });
+
+  test("the agents surround the pointer wherever it goes, also over the text", async ({ page }) => {
+    await openBuilt(page);
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await expect(page.locator("#contact .cursor")).toHaveCount(7);
+    const title = (await page.locator("#contact h2").boundingBox())!;
+    const spots = [
+      [title.x + title.width / 2, title.y + title.height / 2],
+      [1050, 420],
+    ];
+    for (const [x, y] of spots) {
+      await page.mouse.move(x, y, { steps: 5 });
+      const farthest = () =>
+        page.locator("#contact .cursor").evaluateAll(
+          (cursors, [x, y]) =>
+            Math.max(
+              ...cursors.map((cursor) => {
+                const box = cursor.getBoundingClientRect();
+                return Math.hypot(box.left - x, box.top - y);
+              }),
+            ),
+          [x, y],
+        );
+      await expect.poll(farthest, { timeout: 2_500 }).toBeLessThan(190);
+    }
+  });
 });
 
 test("with reduced motion no section waits", async ({ page }) => {

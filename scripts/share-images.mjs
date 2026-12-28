@@ -9,14 +9,14 @@ const SHOTS = [
 /** Cursors that stay in the picture: name, text, colours and position. */
 const CURSORS = {
   "/": [
-    ["Claude", "Letting it move", "#f2a33a", "#231400", 960, 90],
+    ["Antigravity", "Letting it move", "#f2a33a", "#231400", 960, 90],
     ["Codex", "Kerning", "#111827", "#ffffff", 610, 292],
-    ["Claude", "Adding a button", "#c23a6b", "#ffffff", 190, 520],
+    ["Copilot", "Adding a button", "#c23a6b", "#ffffff", 190, 520],
   ],
   "/es": [
-    ["Claude", "Dejándolo moverse", "#f2a33a", "#231400", 960, 90],
+    ["Antigravity", "Dejándolo moverse", "#f2a33a", "#231400", 960, 90],
     ["Codex", "Ajustando el kerning", "#111827", "#ffffff", 610, 292],
-    ["Claude", "Añadiendo un botón", "#c23a6b", "#ffffff", 190, 520],
+    ["Copilot", "Añadiendo un botón", "#c23a6b", "#ffffff", 190, 520],
   ],
 };
 
