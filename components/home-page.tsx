@@ -37,7 +37,7 @@ export function HomePage({ content }: { content: Content }) {
         <AiFromScratch content={content.aiFromScratch} newTab={content.newTab} />
         <PortfolioMaster content={content.portfolioMaster} newTab={content.newTab} />
         <Almenara content={content.almenara} newTab={content.newTab} />
-        <HowIWork content={content.howIWork} />
+        <HowIWork content={content.howIWork} newTab={content.newTab} />
         <About content={content.about} />
       </main>
       <Crews texts={content.swarm.says} />

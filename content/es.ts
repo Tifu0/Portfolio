@@ -81,9 +81,8 @@ export const es: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "Redes neuronales en C++20, sin ningún framework de machine learning. La convolucional acierta el 98,85 % en MNIST. Las recurrentes aprendieron a invertir secuencias, pero no a sumar: 512 ejemplos eran pocos.",
+      "Redes neuronales en C++20, sin ningún framework de machine learning. En MNIST, el acierto pasó del 97,89 % con la red multicapa al 98,85 % con la convolucional. Las recurrentes aprendieron a invertir secuencias, pero no a sumar: 512 ejemplos eran pocos.",
     facts: [
-      { label: "97,89 %", text: "en MNIST con la red multicapa" },
       {
         label: "38",
         text: "suites de tests, con los gradientes comprobados numéricamente",
@@ -148,6 +147,12 @@ export const es: Content = {
     title: "Cómo trabajo",
     summary:
       "Yo decido qué se construye y dejo escrito qué tiene que hacer. Los agentes escriben primero los tests y después el código. Nada se fusiona hasta que pasan las comprobaciones.",
+    proof:
+      "AI from Scratch sigue un flujo de spec-TDD: 24 especificaciones y 29 pull requests fusionadas. Esta web también la escribieron agentes, y yo decidí qué se quedaba.",
+    links: [
+      { label: "Leer las especificaciones", href: LINKS.specs },
+      { label: "Ver las pull requests", href: LINKS.pullRequests },
+    ],
   },
   about: {
     title: "Sobre mí",

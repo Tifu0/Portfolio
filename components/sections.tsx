@@ -73,11 +73,15 @@ export function Almenara({ content, newTab }: Props<"almenara">) {
   );
 }
 
-export function HowIWork({ content }: Pick<Props<"howIWork">, "content">) {
+export function HowIWork({ content, newTab }: Props<"howIWork">) {
   return (
     <section id="how-i-work" className={titled}>
       <h2 data-block="heading">{content.title}</h2>
-      <p data-block="summary" className={statement}>{content.summary}</p>
+      <div className={text}>
+        <p data-block="summary" className={statement}>{content.summary}</p>
+        <p data-block="summary" className="max-w-[50ch]">{content.proof}</p>
+        <Links links={content.links} newTab={newTab} />
+      </div>
     </section>
   );
 }
