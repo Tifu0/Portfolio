@@ -20,7 +20,7 @@ export const en: Content = {
   hero: {
     lead: "I direct and build AI agents.",
     subtitle:
-      "Computer engineering student in Granada, looking for an internship.",
+      "Third-year computer engineering student in Granada. Looking for an internship in machine learning, AI or finance.",
     cta: "See the projects",
     cv: "Download CV",
   },
@@ -81,17 +81,17 @@ export const en: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "A neural network library in C++20 with no machine learning framework underneath. Multilayer, convolutional and recurrent networks with attention are done. A Transformer comes next.",
+      "Neural networks in C++20 with no machine learning framework. The convolutional one gets 98.85% on MNIST. The recurrent ones learned to reverse sequences but not to add numbers: 512 examples were too few.",
     facts: [
-      { label: "97.89%", text: "accuracy on MNIST" },
-      { label: "34", text: "test suites, with gradients checked numerically" },
+      { label: "97.89%", text: "on MNIST with the multilayer network" },
+      { label: "38", text: "test suites, with gradients checked numerically" },
     ],
     links: [{ label: "Read the code", href: LINKS.aiFromScratch }],
   },
   portfolioMaster: {
     title: "PortfolioMaster",
     summary:
-      "A whole investment ecosystem in one app. What you own, what you watch and what you trade share the same market data, and each user only sees their own.",
+      "An investment ecosystem in one app. It follows 300+ tickers and shows your real return after every buy, sale, dividend and fee.",
     facts: [
       { label: "Frontend", text: "Next.js and TypeScript, on Vercel" },
       { label: "Backend", text: "FastAPI and PostgreSQL" },
@@ -137,12 +137,17 @@ export const en: Content = {
     imageAlt:
       "ALMENARA’s satellite map of La Rioja, Argentina, with a yearly timeline of fire detections",
   },
+  howIWork: {
+    title: "How I work",
+    summary:
+      "I decide what gets built and write down what it must do. Agents write the tests first, then the code. Nothing is merged until the checks pass.",
+  },
   about: {
     title: "About me",
     summary:
-      "I’m a Computer Engineering student at the University of Granada, specialising in intelligent systems. I graduate in 2028.",
-    interests:
-      "I like machine learning, AI and finance, such as the stock market. I’m looking for an internship in any of them.",
+      "I like knowing how things work underneath, so I’m building neural networks in C++ without a machine learning framework. I also follow the stock market, so I’m building an app to track investments.",
+    studies:
+      "I study Computer Engineering at the University of Granada and graduate in 2028.",
     facts: [
       {
         label: "Highest honours",
@@ -154,9 +159,14 @@ export const en: Content = {
       },
       {
         label: "Languages",
-        text: "Spanish, English (C1) and Spanish Sign Language",
+        text: "Native Spanish and Spanish Sign Language, C1 English",
       },
     ],
   },
-  contact: { title: "Give me something to build.", cv: "CV (PDF)" },
+  contact: {
+    title: "Give me something to build.",
+    summary:
+      "I’m looking for an internship in machine learning, AI or finance. Write to me by email.",
+    cv: "CV (PDF)",
+  },
 };

@@ -11,6 +11,8 @@ type Props<Name extends keyof Content> = { content: Content[Name]; newTab: strin
 
 const section = "relative grid gap-x-[6vw] gap-y-8 px-page py-[12svh]";
 const text = "grid justify-items-start gap-5.5";
+const titled = `${section} items-start md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]`;
+const statement = "text-[clamp(22px,2.3vw,34px)] leading-tight font-medium text-pretty";
 
 export function AiFromScratch({ content, newTab }: Props<"aiFromScratch">) {
   return (
@@ -71,18 +73,22 @@ export function Almenara({ content, newTab }: Props<"almenara">) {
   );
 }
 
+export function HowIWork({ content }: Pick<Props<"howIWork">, "content">) {
+  return (
+    <section id="how-i-work" className={titled}>
+      <h2 data-block="heading">{content.title}</h2>
+      <p data-block="summary" className={statement}>{content.summary}</p>
+    </section>
+  );
+}
+
 export function About({ content }: Pick<Props<"about">, "content">) {
   return (
-    <section
-      id="about"
-      className={`${section} items-start md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]`}
-    >
+    <section id="about" className={titled}>
       <h2 data-block="heading">{content.title}</h2>
       <div className={text}>
-        <p data-block="summary" className="text-[clamp(22px,2.3vw,34px)] leading-tight font-medium text-pretty">
-          {content.summary}
-        </p>
-        <p data-block="summary" className="max-w-[50ch]">{content.interests}</p>
+        <p data-block="summary" className={statement}>{content.summary}</p>
+        <p data-block="summary" className="max-w-[50ch]">{content.studies}</p>
         <Facts facts={content.facts} />
       </div>
     </section>
@@ -94,7 +100,8 @@ export function Contact({ content, newTab }: Props<"contact">) {
   return (
     <footer id="contact" className="px-page pt-[16svh] pb-[12svh]">
       <h2 className="text-[clamp(44px,8.6vw,140px)]">{content.title}</h2>
-      <p className="mt-8 flex flex-wrap gap-x-8 gap-y-1.5 text-xl font-semibold">
+      <p className="mt-8 max-w-[50ch]">{content.summary}</p>
+      <p className="mt-5.5 flex flex-wrap gap-x-8 gap-y-1.5 text-xl font-semibold">
         <a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a>
         <ExternalLink className={link} href={LINKS.github} newTab={newTab}>GitHub</ExternalLink>
         <ExternalLink className={link} href={LINKS.linkedin} newTab={newTab}>LinkedIn</ExternalLink>

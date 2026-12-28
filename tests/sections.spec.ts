@@ -16,15 +16,19 @@ test.describe("with motion", () => {
 
   test("two agents build each section when the visitor arrives", async ({ page }) => {
     await openBuilt(page);
-    for (const id of ["work", "portfoliomaster", "hackathon", "about"]) {
-      const section = page.locator(`#${id}`);
-      await expect(waiting(page, `#${id}`)).not.toHaveCount(0);
-      await section.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-      await expect(section.locator(".cursor").first()).toBeVisible();
+    // The last two are short, so they come into view together.
+    const visits = [["work"], ["portfoliomaster"], ["hackathon"], ["how-i-work", "about"]];
+    for (const id of visits.flat()) await expect(waiting(page, `#${id}`)).not.toHaveCount(0);
+    for (const ids of visits) {
+      const first = page.locator(`#${ids[0]}`);
+      await first.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+      for (const id of ids) await expect(page.locator(`#${id} .cursor`).first()).toBeVisible();
       // The picture of ALMENARA starts below the fold.
-      await section.evaluate((el) => scrollBy({ top: el.clientHeight / 3, behavior: "instant" }));
-      await expect(waiting(page, `#${id}`)).toHaveCount(0);
-      await expect(section.locator(".cursor")).toHaveCount(0);
+      await first.evaluate((el) => scrollBy({ top: el.clientHeight / 3, behavior: "instant" }));
+      for (const id of ids) {
+        await expect(waiting(page, `#${id}`)).toHaveCount(0);
+        await expect(page.locator(`#${id} .cursor`)).toHaveCount(0);
+      }
     }
   });
 

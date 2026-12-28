@@ -20,7 +20,7 @@ export const es: Content = {
   hero: {
     lead: "Dirijo y construyo agentes de IA.",
     subtitle:
-      "Estudiante de Ingeniería Informática en Granada. Busco prácticas.",
+      "Estudiante de tercero de Ingeniería Informática en Granada. Busco prácticas en machine learning, IA o finanzas.",
     cta: "Ver los proyectos",
     cv: "Descargar CV",
   },
@@ -81,11 +81,11 @@ export const es: Content = {
   aiFromScratch: {
     title: "AI from Scratch",
     summary:
-      "Una biblioteca de redes neuronales en C++20, sin ningún framework de machine learning debajo. Ya incluye redes multicapa, convolucionales y recurrentes con atención. Lo siguiente es un Transformer.",
+      "Redes neuronales en C++20, sin ningún framework de machine learning. La convolucional acierta el 98,85 % en MNIST. Las recurrentes aprendieron a invertir secuencias, pero no a sumar: 512 ejemplos eran pocos.",
     facts: [
-      { label: "97,89 %", text: "de acierto en MNIST" },
+      { label: "97,89 %", text: "en MNIST con la red multicapa" },
       {
-        label: "34",
+        label: "38",
         text: "suites de tests, con los gradientes comprobados numéricamente",
       },
     ],
@@ -94,7 +94,7 @@ export const es: Content = {
   portfolioMaster: {
     title: "PortfolioMaster",
     summary:
-      "Todo un ecosistema de inversión en una sola app. Lo que tienes, lo que sigues y lo que operas comparten los mismos datos de mercado, y cada usuario solo ve lo suyo.",
+      "Un ecosistema de inversión en una sola app. Sigue más de 300 tickers y muestra tu rentabilidad real después de cada compra, venta, dividendo y comisión.",
     facts: [
       { label: "Frontend", text: "Next.js y TypeScript, en Vercel" },
       { label: "Backend", text: "FastAPI y PostgreSQL" },
@@ -144,12 +144,17 @@ export const es: Content = {
     imageAlt:
       "Mapa por satélite de ALMENARA sobre La Rioja, Argentina, con una línea temporal de detecciones de incendios por año",
   },
+  howIWork: {
+    title: "Cómo trabajo",
+    summary:
+      "Yo decido qué se construye y dejo escrito qué tiene que hacer. Los agentes escriben primero los tests y después el código. Nada se fusiona hasta que pasan las comprobaciones.",
+  },
   about: {
     title: "Sobre mí",
     summary:
-      "Estudio Ingeniería Informática en la Universidad de Granada, en la rama de sistemas inteligentes. Termino en 2028.",
-    interests:
-      "Me gustan el machine learning, la IA y las finanzas, como la bolsa. Busco prácticas en cualquiera de esos campos.",
+      "Me gusta saber cómo funcionan las cosas por dentro, así que estoy construyendo redes neuronales en C++ sin ningún framework de machine learning. También sigo la bolsa, así que estoy creando una app para llevar inversiones.",
+    studies:
+      "Estudio Ingeniería Informática en la Universidad de Granada y termino en 2028.",
     facts: [
       {
         label: "Matrícula de honor",
@@ -161,9 +166,14 @@ export const es: Content = {
       },
       {
         label: "Idiomas",
-        text: "español, inglés (C1) y lengua de signos española",
+        text: "español y lengua de signos española nativos, inglés C1",
       },
     ],
   },
-  contact: { title: "Dame algo que construir.", cv: "CV en inglés (PDF)" },
+  contact: {
+    title: "Dame algo que construir.",
+    summary:
+      "Busco prácticas en machine learning, IA o finanzas. Escríbeme por correo.",
+    cv: "CV en inglés (PDF)",
+  },
 };
