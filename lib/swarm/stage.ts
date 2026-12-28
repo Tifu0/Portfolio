@@ -26,6 +26,8 @@ export type StageElements = {
 /** The cover as the agents see it: its parts, its coordinates and what is moving on it. */
 export class Stage implements Home {
   private readonly animations = new Set<gsap.core.Animation>();
+  /** Speeds up everything that starts from now on, so the choreography keeps its proportions. */
+  pace = 1;
 
   constructor(
     readonly elements: StageElements,
@@ -65,7 +67,7 @@ export class Stage implements Home {
 
   /** Every animation goes through here, so that clear() can stop them all at any moment. */
   play<T extends gsap.core.Animation>(animation: T): T {
-    this.animations.add(animation);
+    this.animations.add(animation.timeScale(this.pace));
     animation.then(() => this.animations.delete(animation));
     return animation;
   }
@@ -81,6 +83,7 @@ export class Stage implements Home {
   clear() {
     this.animations.forEach((animation) => animation.kill());
     this.animations.clear();
+    this.pace = 1;
     this.layers.replaceChildren();
     const { raw, ask, prompt, button, orders } = this.elements;
     const touched = [...PIECES.map((name) => this.piece(name)), ...raw.children, ask, button, orders];

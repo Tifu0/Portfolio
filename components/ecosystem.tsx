@@ -42,7 +42,7 @@ export function Ecosystem({ label, parts }: Props) {
       className="relative h-[max(54svh,400px)] overflow-hidden rounded-card bg-ink/10 md:h-[min(64svh,620px)]"
     >
       <div className="ecosystem relative size-full">
-        <Drawing name="ecosystem" part={current} labelled className="size-full" />
+        <Drawing name="ecosystem" part={current} labelled assembles className="size-full" />
         <div role="group" aria-label={label}>
           {parts.map((part, i) => (
             <button

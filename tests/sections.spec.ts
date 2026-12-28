@@ -75,6 +75,46 @@ test.describe("with motion", () => {
   });
 });
 
+test.describe("showpieces", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("a card of the cover grows into the picture of its section", async ({ page }) => {
+    await openBuilt(page);
+    await page.locator('[data-piece="tile-1"]').click();
+    await expect(page).toHaveURL("/#portfoliomaster");
+    await expect(page.locator("#portfoliomaster")).toBeInViewport({ ratio: 0.9 });
+    await expect(waiting(page, "#portfoliomaster")).toHaveCount(0);
+    // Nothing keeps the name of the transition, or the next one would fail.
+    await expect(page.locator('[style*="view-transition-name"]')).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator("h1")).toBeInViewport();
+  });
+
+  test("the drawings and the picture end up complete", async ({ page }) => {
+    await openBuilt(page);
+    await page.locator("#portfoliomaster").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await expect(page.locator('#portfoliomaster [style*="--spread"]')).toHaveCount(1);
+    await expect(page.locator('#portfoliomaster [style*="--spread"]')).toHaveCount(0);
+
+    const picture = page.locator('#hackathon [data-block="picture"]');
+    await picture.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await expect(picture.locator("canvas")).toBeVisible();
+    await expect(picture.locator("canvas")).toBeHidden();
+    await expect(picture.locator("img")).toHaveCSS("opacity", "1");
+  });
+
+  test("the agents wait at the end of the page and one helps with the links", async ({ page }) => {
+    await openBuilt(page);
+    await expect(page.locator("#contact .cursor")).toHaveCount(0);
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await expect(page.locator("#contact .cursor")).toHaveCount(7);
+    await page.locator("#contact").getByRole("link", { name: "LinkedIn" }).hover();
+    await expect(page.locator("#contact .cursor", { hasText: en.swarm.says.onIt })).toHaveCount(1);
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await expect(page.locator("#contact .cursor")).toHaveCount(0);
+  });
+});
+
 test("with reduced motion no section waits", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: en.swarm.watch, exact: true })).toBeVisible();

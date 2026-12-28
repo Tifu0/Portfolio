@@ -41,7 +41,7 @@ export function HomePage({ content }: { content: Content }) {
         <About content={content.about} />
       </main>
       <Crews texts={content.swarm.says} />
-      <Contact content={content.contact} newTab={content.newTab} />
+      <Contact content={content.contact} newTab={content.newTab} onIt={content.swarm.says.onIt} />
     </>
   );
 }

@@ -68,7 +68,7 @@ function findOverlaps() {
  */
 async function lowContrast(page: Page) {
   const failures: string[] = [];
-  for (const selector of ["header", "#work", "#portfoliomaster", "#hackathon", "#about", "#contact"]) {
+  for (const selector of ["header", "#work", "#portfoliomaster", "#hackathon", "#how-i-work", "#about", "#contact"]) {
     await page.locator(selector).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     const texts = await page.evaluate(() => {
       const found: { text: string; ink: string; need: number; box: number[] }[] = [];

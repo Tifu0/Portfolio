@@ -30,4 +30,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Start animations with `stage.play()`, so that skipping can stop them. Elements inside `.swarm-layers` belong to the swarm, not to React.
 - About me is built on the cover and carried down. It must not stay there.
 - `data-waiting` marks a block of a section that its crew has not built yet. Only JavaScript sets it, so the default is always the finished section.
+- Everything that moves outside the cover needs a still version for `prefers-reduced-motion`, runs on `gsap.ticker` and stops when it is off screen.
+- Cursors at the end of the page (`lib/swarm/flock.ts`) go behind the text and must not circle over it.
 - Before a pull request: `npm run lint`, `npm run typecheck`, `npm run build` and `npm test`.

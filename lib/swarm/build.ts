@@ -44,7 +44,10 @@ export function tryFonts(timeline: gsap.core.Timeline, title: HTMLElement, trial
   );
 }
 
-/** The whole construction, about 13 seconds. The times are those of the master timeline. */
+/** The choreography is written for 13 seconds and plays in less than 8. */
+const PACE = 1.7;
+
+/** The whole construction. The times are those of the master timeline, before PACE. */
 export function build(stage: Stage, theme: Theme, onComplete: () => void) {
   const { swarm: texts, about } = stage.content;
   const { says } = texts;
@@ -56,6 +59,7 @@ export function build(stage: Stage, theme: Theme, onComplete: () => void) {
   const lead = stage.piece("lead");
   const subtitle = stage.piece("subtitle");
 
+  stage.pace = PACE;
   clearBlend();
   setBackground(null);
   prompt.textContent = "";
