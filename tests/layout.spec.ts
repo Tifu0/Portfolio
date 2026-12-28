@@ -68,6 +68,9 @@ function findOverlaps() {
  */
 async function lowContrast(page: Page) {
   const failures: string[] = [];
+  // Hiding the text and showing it again would start the colour transitions of the
+  // page, and the next section would be read while its text is still transparent.
+  await page.addStyleTag({ content: "*{transition:none!important}" });
   for (const selector of ["header", "#work", "#portfoliomaster", "#hackathon", "#how-i-work", "#about", "#contact"]) {
     await page.locator(selector).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     const texts = await page.evaluate(() => {
@@ -90,7 +93,7 @@ async function lowContrast(page: Page) {
       return found;
     });
     const hide = await page.addStyleTag({
-      content: "*{color:transparent!important;text-decoration-color:transparent!important;transition:none!important}",
+      content: "*{color:transparent!important;text-decoration-color:transparent!important}",
     });
     const shot = (await page.screenshot({ scale: "css" })).toString("base64");
     await hide.evaluate((el) => (el as Element).remove());

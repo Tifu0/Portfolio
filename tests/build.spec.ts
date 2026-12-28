@@ -109,9 +109,12 @@ test.describe("with motion", () => {
   test("opening the other language in a new tab does not stop the next construction", async ({ page }) => {
     await page.goto("/#about");
     await expectFinished(page);
-    const newTab = page.context().waitForEvent("page");
+    // The browser opens the tab, so what matters here is how the page treats the click.
+    const cancelled = page.evaluate(
+      () => new Promise<boolean>((resolve) => addEventListener("click", (event) => resolve(event.defaultPrevented), { once: true })),
+    );
     await page.getByRole("link", { name: "Español" }).click({ modifiers: ["ControlOrMeta"] });
-    await newTab;
+    expect(await cancelled).toBe(false);
     await page.goto("/?again");
     await expectBuilding(page);
   });
