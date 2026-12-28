@@ -3,7 +3,7 @@ import type { ActionLink, Fact } from "@/content/types";
 export function Facts({ facts }: { facts: Fact[] }) {
   if (facts.length === 0) return null;
   return (
-    <ul className="grid gap-2">
+    <ul data-block="facts" className="grid gap-2">
       {facts.map(({ label, text }) => (
         <li key={label}>
           <b className="mr-1.5">{label}</b> {text}
@@ -15,7 +15,7 @@ export function Facts({ facts }: { facts: Fact[] }) {
 
 export function Links({ links }: { links: ActionLink[] }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <p data-block="links" className="flex flex-wrap items-center gap-x-6 gap-y-2">
       {links.map(({ label, href }, i) => (
         <a
           key={href}

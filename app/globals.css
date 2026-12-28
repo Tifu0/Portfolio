@@ -459,6 +459,31 @@
     border-radius: 14px 4px 14px 14px;
   }
 
+  /* A part of a section that its crew has not built yet: only its outline shows. */
+  [data-block] {
+    outline: 2px dashed transparent;
+    transition:
+      color 0.3s,
+      background-color 0.3s,
+      outline-color 0.3s;
+  }
+
+  [data-block] > * {
+    clip-path: inset(-10px -10px -10px -10px);
+    transition: clip-path 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  [data-block][data-waiting] {
+    outline-color: color-mix(in srgb, var(--ink) 55%, transparent);
+    border-radius: 8px;
+    background-color: transparent;
+    color: transparent;
+  }
+
+  [data-block][data-waiting] > * {
+    clip-path: inset(-10px 100% -10px -10px);
+  }
+
   @media (width >= 48rem) {
     .cursor span {
       padding: 5px 12px 6px;

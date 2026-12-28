@@ -1,5 +1,6 @@
 import type { Content } from "@/content/types";
 import { Backdrop } from "./backdrop";
+import { Crews } from "./crews";
 import { Hero } from "./hero";
 import {
   About,
@@ -22,6 +23,7 @@ export function HomePage({ content }: { content: Content }) {
         <Almenara content={content.almenara} />
         <About content={content.about} />
       </main>
+      <Crews texts={content.swarm.says} />
       <Contact content={content.contact} />
     </>
   );
