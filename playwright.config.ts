@@ -10,6 +10,8 @@ export default defineConfig({
   use: {
     ...devices["Desktop Chrome"],
     baseURL: `http://127.0.0.1:${PORT}`,
+    // Most tests look at the finished page. build.spec.ts turns motion back on.
+    contextOptions: { reducedMotion: "reduce" },
     trace: "retain-on-failure",
   },
   // The tests run against the production build: `npm run build` first.
