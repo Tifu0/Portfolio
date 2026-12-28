@@ -24,5 +24,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Do not invent figures. The PortfolioMaster drawings are illustrative and show no values.
 - Colours and fonts of a style belong in `app/globals.css` only. The canvas drawings read them from there.
 - The server HTML must stay complete and readable without JavaScript.
-- With `prefers-reduced-motion`, show the finished page.
+- With `prefers-reduced-motion`, show the finished page and the button that builds it. That button remembers the choice.
+- `data-build` on `<html>` marks a cover that is not finished. It must always end up removed, also if the scripts fail.
+- Cursors use coordinates relative to the cover, never `position: fixed`, so scrolling cannot displace them.
+- Start animations with `stage.play()`, so that skipping can stop them. Elements inside `.swarm-layers` belong to the swarm, not to React.
+- About me is built on the cover and carried down. It must not stay there.
 - Before a pull request: `npm run lint`, `npm run typecheck`, `npm run build` and `npm test`.
