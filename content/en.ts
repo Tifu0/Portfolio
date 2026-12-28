@@ -95,7 +95,7 @@ export const en: Content = {
       { label: "Frontend", text: "Next.js and TypeScript, on Vercel" },
       { label: "Backend", text: "FastAPI and PostgreSQL" },
     ],
-    links: [{ label: "Open the live app", href: LINKS.portfolioMaster }],
+    links: [{ label: "Try the demo", href: LINKS.portfolioMaster }],
     partsLabel: "Parts of PortfolioMaster",
     parts: [
       {

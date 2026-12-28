@@ -98,7 +98,7 @@ export const es: Content = {
       { label: "Frontend", text: "Next.js y TypeScript, en Vercel" },
       { label: "Backend", text: "FastAPI y PostgreSQL" },
     ],
-    links: [{ label: "Abrir la app", href: LINKS.portfolioMaster }],
+    links: [{ label: "Probar la demo", href: LINKS.portfolioMaster }],
     partsLabel: "Partes de PortfolioMaster",
     // The app itself is in English, so its parts keep their real names.
     parts: [
