@@ -69,6 +69,11 @@ export const en: Content = {
       newFont: "New typeface",
       redraw: "Redrawing",
       matchButton: "Matching the button",
+      setHeading: "Setting the heading",
+      writeSummary: "Writing the summary",
+      listFacts: "Listing the facts",
+      addLinks: "Linking it",
+      placePicture: "Placing the picture",
     },
   },
   aiFromScratch: {

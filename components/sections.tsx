@@ -6,7 +6,7 @@ import { Drawing } from "./drawing";
 import { Ecosystem } from "./ecosystem";
 import { Facts, Links } from "./section-text";
 
-const section = "grid gap-x-[6vw] gap-y-8 px-page py-[12svh]";
+const section = "relative grid gap-x-[6vw] gap-y-8 px-page py-[12svh]";
 const text = "grid justify-items-start gap-5.5";
 
 export function AiFromScratch({ content }: { content: Content["aiFromScratch"] }) {
@@ -16,12 +16,12 @@ export function AiFromScratch({ content }: { content: Content["aiFromScratch"] }
       className={`${section} min-h-svh items-center md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]`}
     >
       <div className={text}>
-        <h2>{content.title}</h2>
-        <p className="max-w-[50ch]">{content.summary}</p>
+        <h2 data-block="heading">{content.title}</h2>
+        <p data-block="summary" className="max-w-[50ch]">{content.summary}</p>
         <Facts facts={content.facts} />
         <Links links={content.links} />
       </div>
-      <div className="h-[44svh] overflow-hidden rounded-card bg-ink/10 md:h-[min(64svh,620px)]">
+      <div data-block="picture" className="h-[44svh] overflow-hidden rounded-card bg-ink/10 md:h-[min(64svh,620px)]">
         <Drawing name="network" className="size-full" />
       </div>
     </section>
@@ -35,8 +35,8 @@ export function PortfolioMaster({ content }: { content: Content["portfolioMaster
       className={`${section} min-h-svh items-center md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]`}
     >
       <div className={`${text} md:order-2`}>
-        <h2>{content.title}</h2>
-        <p className="max-w-[50ch]">{content.summary}</p>
+        <h2 data-block="heading">{content.title}</h2>
+        <p data-block="summary" className="max-w-[50ch]">{content.summary}</p>
         <Facts facts={content.facts} />
         <Links links={content.links} />
       </div>
@@ -49,19 +49,21 @@ export function Almenara({ content }: { content: Content["almenara"] }) {
   return (
     <section id="hackathon" className={section}>
       <div className="grid items-start gap-x-[6vw] gap-y-5.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <h2>{content.title}</h2>
+        <h2 data-block="heading">{content.title}</h2>
         <div className={text}>
-          <p className="max-w-[50ch]">{content.summary}</p>
+          <p data-block="summary" className="max-w-[50ch]">{content.summary}</p>
           <Facts facts={content.facts} />
           <Links links={content.links} />
         </div>
       </div>
-      <Image
-        src={almenara}
-        alt={content.imageAlt}
-        sizes="100vw"
-        className="h-auto w-full rounded-card"
-      />
+      <div data-block="picture">
+        <Image
+          src={almenara}
+          alt={content.imageAlt}
+          sizes="100vw"
+          className="h-auto w-full rounded-card"
+        />
+      </div>
     </section>
   );
 }
@@ -72,9 +74,9 @@ export function About({ content }: { content: Content["about"] }) {
       id="about"
       className={`${section} items-start md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]`}
     >
-      <h2>{content.title}</h2>
+      <h2 data-block="heading">{content.title}</h2>
       <div className={text}>
-        <p className="text-[clamp(22px,2.3vw,34px)] leading-tight font-medium text-pretty">
+        <p data-block="summary" className="text-[clamp(22px,2.3vw,34px)] leading-tight font-medium text-pretty">
           {content.summary}
         </p>
         <Facts facts={content.facts} />

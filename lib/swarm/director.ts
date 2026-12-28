@@ -5,6 +5,7 @@ import { acceptMotion, motionAllowed } from "@/lib/motion";
 import { clearBlend, readSilk } from "@/lib/palette";
 import { getTheme, setTheme, type Theme } from "@/lib/theme";
 import { build, SENT_AT } from "./build";
+import { restartCrews } from "./crews";
 import { restyle } from "./restyle";
 import { Stage, type StageElements } from "./stage";
 
@@ -52,6 +53,7 @@ export class Director {
     if (this.state !== "done") return;
     if (!motionAllowed()) acceptMotion();
     scrollTo({ top: 0, behavior: "instant" });
+    restartCrews();
     void this.build();
     this.stage.elements.button.focus({ preventScroll: true });
   }

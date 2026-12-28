@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import type { Content } from "@/content/types";
-import type { Point } from "./cursor";
+import type { Home, Point } from "./cursor";
 
 export type Box = { x: number; y: number; width: number; height: number };
 
@@ -24,7 +24,7 @@ export type StageElements = {
 };
 
 /** The cover as the agents see it: its parts, its coordinates and what is moving on it. */
-export class Stage {
+export class Stage implements Home {
   private readonly animations = new Set<gsap.core.Animation>();
 
   constructor(

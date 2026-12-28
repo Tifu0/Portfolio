@@ -31,7 +31,7 @@ npm test
 | `app/globals.css` | The two styles, as CSS custom properties |
 | `app/(en)`, `app/(es)` | One root layout per language, so each has its own `lang` |
 | `components/` | The cover, the sections and the interactive parts |
-| `lib/swarm/` | The agents: cursors, the construction and the change of style |
+| `lib/swarm/` | The agents: cursors, the construction, the change of style and the crews of each section |
 | `lib/background.ts` | The silk behind the page, a WebGL shader |
 | `lib/drawings.ts` | The project pictures, drawn on canvas |
 | `tests/` | Construction, content, interaction, layout, accessibility and contrast |

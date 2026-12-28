@@ -1,7 +1,13 @@
 import { gsap } from "gsap";
-import type { Stage } from "./stage";
-
 export type Point = [x: number, y: number];
+
+/** The area a cursor lives in: the cover, or one section. */
+export type Home = {
+  readonly layers: HTMLElement;
+  readonly width: number;
+  readonly height: number;
+  play<T extends gsap.core.Animation>(animation: T): T;
+};
 
 type Look = { name: string; colour: string; text: string; outline?: string };
 
@@ -31,7 +37,7 @@ const EDGES: Record<Role, Point> = {
 };
 
 /**
- * One labelled cursor. Its coordinates are relative to the stage and never to
+ * One labelled cursor. Its coordinates are relative to its home and never to
  * the window, so scrolling cannot move it out of place.
  */
 export class Cursor {
@@ -41,7 +47,7 @@ export class Cursor {
   private labelWidth = 0;
 
   constructor(
-    private readonly stage: Stage,
+    private readonly home: Home,
     private readonly role: Role,
   ) {
     const { name, colour, text, outline = "#ffffff" }: Look = CAST[role];
@@ -51,7 +57,7 @@ export class Cursor {
     this.element.innerHTML = `<svg width="24" height="26" viewBox="0 0 24 26"><path d="M2 2l19 9-8.3 2.7L9 22z" fill="${colour}" stroke="${outline}" stroke-width="2" stroke-linejoin="round"/></svg>`;
     this.label.append(name, this.doing);
     this.element.append(this.label);
-    stage.layers.append(this.element);
+    home.layers.append(this.element);
     const [x, y] = this.edge;
     gsap.set(this.element, { x, y });
     this.say("");
@@ -60,8 +66,8 @@ export class Cursor {
   get edge(): Point {
     const [x, y] = EDGES[this.role];
     // The label needs room to leave the cover too.
-    const left = x < 0 ? -200 : x > 1 ? this.stage.width + 200 : this.stage.width * x;
-    return [left, this.stage.height * y];
+    const left = x < 0 ? -200 : x > 1 ? this.home.width + 200 : this.home.width * x;
+    return [left, this.home.height * y];
   }
 
   get position(): Point {
@@ -77,7 +83,7 @@ export class Cursor {
   /** The label goes to the left of the arrow when it would not fit on the right. */
   turn = () => {
     const [x] = this.position;
-    this.element.classList.toggle("turned", x + this.labelWidth + 24 > this.stage.width);
+    this.element.classList.toggle("turned", x + this.labelWidth + 24 > this.home.width);
   };
 
   place([x, y]: Point) {
@@ -87,10 +93,10 @@ export class Cursor {
 
   /** Moves x and y with different eases, which gives a hand-like arc. */
   moveTo([x, y]: Point, duration: number, easeX = "power3.inOut", easeY = "power2.inOut") {
-    const { element, stage } = this;
+    const { element, home } = this;
     gsap.killTweensOf(element, "x,y");
-    stage.play(gsap.to(element, { x, duration, ease: easeX, onUpdate: this.turn }));
-    stage.play(gsap.to(element, { y, duration, ease: easeY }));
+    home.play(gsap.to(element, { x, duration, ease: easeX, onUpdate: this.turn }));
+    home.play(gsap.to(element, { y, duration, ease: easeY }));
   }
 
   leave() {

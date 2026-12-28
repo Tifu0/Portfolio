@@ -53,6 +53,11 @@ export type SwarmTexts = {
     newFont: string;
     redraw: string;
     matchButton: string;
+    setHeading: string;
+    writeSummary: string;
+    listFacts: string;
+    addLinks: string;
+    placePicture: string;
   };
 };
 
