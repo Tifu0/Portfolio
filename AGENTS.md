@@ -29,4 +29,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Cursors use coordinates relative to the cover, never `position: fixed`, so scrolling cannot displace them.
 - Start animations with `stage.play()`, so that skipping can stop them. Elements inside `.swarm-layers` belong to the swarm, not to React.
 - About me is built on the cover and carried down. It must not stay there.
+- `data-waiting` marks a block of a section that its crew has not built yet. Only JavaScript sets it, so the default is always the finished section.
 - Before a pull request: `npm run lint`, `npm run typecheck`, `npm run build` and `npm test`.
