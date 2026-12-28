@@ -158,7 +158,6 @@ export function Drawing({ name, part, labelled = false, onPoint, assembles = fal
       gsap.ticker.remove(draw);
       area.removeEventListener("pointermove", handleMove);
       area.removeEventListener("pointerleave", handleLeave);
-      block?.style.removeProperty("--spread");
     };
   }, [name, part, labelled, onPoint, assembles, theme, motion]);
 

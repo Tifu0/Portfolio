@@ -141,7 +141,7 @@ export const en: Content = {
     summary:
       "I decide what gets built and write down what it must do. Agents write the tests first, then the code. Nothing is merged until the checks pass.",
     proof:
-      "AI from Scratch follows a spec-TDD workflow: 24 specs and 29 merged pull requests. Agents wrote this site too, and I decided what stayed.",
+      "AI from Scratch follows a spec-TDD workflow: 25 specs and 30 merged pull requests. Agents wrote this site too, and I decided what stayed.",
     links: [
       { label: "Read the specs", href: LINKS.specs },
       { label: "See the pull requests", href: LINKS.pullRequests },
