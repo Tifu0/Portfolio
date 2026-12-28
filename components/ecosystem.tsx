@@ -11,6 +11,7 @@ type Props = { label: string; parts: readonly EcosystemPart[] };
 /**
  * The core of the drawing shows one part at a time. They take turns until the
  * visitor picks one, and they wait while the pointer or the keyboard is on them.
+ * Until then, the mouse opens the part it comes close to.
  */
 export function Ecosystem({ label, parts }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,7 +43,7 @@ export function Ecosystem({ label, parts }: Props) {
       className="relative h-[max(54svh,400px)] overflow-hidden rounded-card bg-ink/10 md:h-[min(64svh,620px)]"
     >
       <div className="ecosystem relative size-full">
-        <Drawing name="ecosystem" part={current} labelled assembles className="size-full" />
+        <Drawing name="ecosystem" part={current} labelled onPoint={picked ? undefined : setCurrent} assembles className="size-full" />
         <div role="group" aria-label={label}>
           {parts.map((part, i) => (
             <button

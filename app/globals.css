@@ -186,7 +186,8 @@
     left: calc(50cqw + cos(var(--turned)) * var(--rx) * var(--out));
     top: calc(var(--usable) / 2 + sin(var(--turned)) * var(--ry) * var(--out));
     opacity: calc(var(--out) * 2 - 0.4);
-    translate: -50% -50%;
+    /* And it moves them towards the pointer. */
+    translate: calc(-50% + var(--pull-x, 0px)) calc(-50% + var(--pull-y, 0px));
   }
 
   .backdrop {

@@ -214,25 +214,44 @@ const SPIRAL_DEGREES = 200;
 /** How far the parts are from the core at each moment of the assembly. */
 export const ecosystemSpread = (assembly: number) => easeOut(assembly);
 
-function ecosystemLayout(width: number, height: number, labelled: boolean, spread: number) {
+/** Everything in its place for this frame, with the parts and the core leaning towards the pointer. */
+export function ecosystemLayout(
+  { width, height, assembly, pointer }: Pick<Frame, "width" | "height" | "assembly" | "pointer">,
+  labelled: boolean,
+) {
+  const spread = ecosystemSpread(assembly);
   const usable = labelled ? height - CAPTION_HEIGHT : height;
   const side = Math.min(width, usable);
   const rx = labelled
     ? Math.min(width * 0.5 - 74, side * 0.72)
     : Math.min(width * 0.4, side * 0.5);
   const ry = labelled ? usable * 0.5 - 40 : usable * 0.4;
-  const x = width / 2;
-  const y = usable / 2;
+  const [centreX, centreY] = [width / 2, usable / 2];
+  const reach = side * 0.32;
+
+  const parts = PART_ANGLES.map((degrees) => {
+    const angle = ((degrees - (1 - spread) * SPIRAL_DEGREES) * Math.PI) / 180;
+    const x = centreX + Math.cos(angle) * rx * spread;
+    const y = centreY + Math.sin(angle) * ry * spread;
+    const [toX, toY] = [pointer.x - x, pointer.y - y];
+    const distance = Math.hypot(toX, toY);
+    const pull = 0.24 * pointer.strength * Math.exp(-((distance / reach) ** 2));
+    return { x: x + toX * pull, y: y + toY * pull, pullX: toX * pull, pullY: toY * pull, distance };
+  });
+  const closest = parts.reduce((best, part, i) => (part.distance < parts[best].distance ? i : best), 0);
+
   return {
-    x,
-    y,
-    rx,
-    ry,
+    centreX,
+    centreY,
+    x: centreX + (pointer.x - centreX) * 0.06 * pointer.strength,
+    y: centreY + (pointer.y - centreY) * 0.06 * pointer.strength,
+    rx: rx * spread,
+    ry: ry * spread,
     radius: labelled ? Math.min(side * 0.25, rx - 62) : side * 0.23,
-    parts: PART_ANGLES.map((degrees): [number, number] => {
-      const angle = ((degrees - (1 - spread) * SPIRAL_DEGREES) * Math.PI) / 180;
-      return [x + Math.cos(angle) * rx * spread, y + Math.sin(angle) * ry * spread];
-    }),
+    reach,
+    parts,
+    /** The part the pointer is on or next to. */
+    pointed: pointer.strength > 0.3 && parts[closest].distance < reach ? closest : undefined,
   };
 }
 
@@ -339,23 +358,38 @@ const PARTS: ((frame: PartFrame) => void)[] = [
   },
 ];
 
-/** PortfolioMaster: six parts around one core, exchanging data. */
-export function drawEcosystem(
-  { context, width, height, time, palette, assembly }: Frame,
-  { part, labelled, reveal = 1 }: EcosystemOptions,
-) {
-  const spread = ecosystemSpread(assembly);
-  const { x, y, rx, ry, radius, parts } = ecosystemLayout(width, height, labelled, spread);
+/** PortfolioMaster: six parts around one core, exchanging data. The pointer is one more source. */
+export function drawEcosystem(frame: Frame, { part, labelled, reveal = 1 }: EcosystemOptions) {
+  const { context, time, palette, pointer } = frame;
+  const { centreX, centreY, x, y, rx, ry, radius, reach, parts } = ecosystemLayout(frame, labelled);
   // The box can be momentarily too small while the page is laid out.
-  if (rx <= 0 || ry <= 0 || radius <= 2) return;
+  if (rx < 0 || ry < 0 || radius <= 2) return;
+  const particle = labelled ? 3.4 : 1.9;
 
   context.lineWidth = 1.5;
   context.strokeStyle = rgba(palette.ink, 0.16);
   context.beginPath();
-  context.ellipse(x, y, rx * spread, ry * spread, 0, 0, TAU);
+  context.ellipse(centreX, centreY, rx, ry, 0, 0, TAU);
   context.stroke();
 
-  parts.forEach(([partX, partY], i) => {
+  // While the pointer is here, the core keeps sending waves to the ring.
+  for (let k = 0; k < 3 && pointer.strength > 0.01; k++) {
+    const grown = (time * 0.55 + k / 3) % 1;
+    context.strokeStyle = rgba(palette.primary, 0.55 * (1 - grown) * pointer.strength);
+    context.beginPath();
+    context.ellipse(
+      x,
+      y,
+      radius + Math.max(0, rx - radius) * grown,
+      radius + Math.max(0, ry - radius) * grown,
+      0,
+      0,
+      TAU,
+    );
+    context.stroke();
+  }
+
+  parts.forEach(({ x: partX, y: partY, distance }, i) => {
     const active = i === part;
     context.strokeStyle = active ? rgba(palette.primary, 0.9) : rgba(palette.ink, 0.22);
     context.lineWidth = active ? 2.5 : 1.5;
@@ -368,13 +402,30 @@ export function drawEcosystem(
     for (let k = 0; k < 3; k++) {
       let travelled = (time * (active ? 0.6 : 0.28) + k / 3 + i * 0.17) % 1;
       if ((i + k) % 2) travelled = 1 - travelled;
-      dot(
-        context,
-        partX + (x - partX) * travelled,
-        partY + (y - partY) * travelled,
-        labelled ? 3.4 : 1.9,
-      );
+      dot(context, partX + (x - partX) * travelled, partY + (y - partY) * travelled, particle);
     }
+
+    // The pointer feeds the parts around it.
+    const fed = pointer.strength * Math.exp(-((distance / (reach * 1.7)) ** 2));
+    if (fed > 0.02) {
+      context.lineWidth = 1.5;
+      context.strokeStyle = rgba(palette.secondary, 0.7 * fed);
+      context.beginPath();
+      context.moveTo(pointer.x, pointer.y);
+      context.lineTo(partX, partY);
+      context.stroke();
+      context.fillStyle = rgba(palette.secondary, fed);
+      for (let k = 0; k < 2; k++) {
+        const travelled = (time * 0.9 + k / 2 + i * 0.23) % 1;
+        dot(
+          context,
+          pointer.x + (partX - pointer.x) * travelled,
+          pointer.y + (partY - pointer.y) * travelled,
+          particle,
+        );
+      }
+    }
+
     if (!labelled) {
       context.fillStyle = active ? rgba(palette.primary) : rgba(palette.ink);
       dot(context, partX, partY, radius * (active ? 0.24 : 0.17));
@@ -384,7 +435,7 @@ export function drawEcosystem(
   // A pulse runs round the ring: every part sees the same market data.
   const angle = time * 0.5;
   context.fillStyle = rgba(palette.primary);
-  dot(context, x + Math.cos(angle) * rx * spread, y + Math.sin(angle) * ry * spread, labelled ? 5 : 2.6);
+  dot(context, centreX + Math.cos(angle) * rx, centreY + Math.sin(angle) * ry, labelled ? 5 : 2.6);
 
   context.fillStyle = rgba(palette.ground);
   dot(context, x, y, radius);
